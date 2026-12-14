@@ -94,7 +94,7 @@ atlas-autonomous-uav/
 
 ## About the Author
 
-Developed by an Aerospace Engineering student (second year) who, not long ago, started learning Python from scratch to apply Dr. Cyrill Stachniss's `Mobile Sensing and Robotics I` course — promising back then to write scalable code *"towards future unmanned vehicle control systems."* Turns out that future arrived a bit earlier than expected. The codebase still sticks to the same obsession: mathematical rigor, computational efficiency, and never trusting a sensor until the numbers actually hold up.
+Developed with the analytical approach of an Aerospace Engineering student (second year) applying the concepts from Dr. Cyrill Stachniss's `Mobile Sensing and Robotics I` course — together with structural mechanics, CAD, and FEM — to a full autonomous UAV stack. The project prioritizes mathematical rigor, computational efficiency, and reproducible verification.
 
 ---
 
@@ -174,7 +174,7 @@ Un projecte integral d'enginyeria de dron autònom desenvolupat des de zero com 
 
 ## Sobre l'Autor
 
-Desenvolupat per un estudiant d'Enginyeria Aeroespacial (segon curs) que, no fa tant, va començar a aprendre Python des de zero per poder aplicar els coneixements del curs `Mobile Sensing and Robotics I` del `Dr. Cyrill Stachniss` — prometent aleshores escriure codi escalable *"cap a futurs sistemes de control de vehicles no tripulats"*. Sembla que aquell futur ha arribat una mica abans del previst. El codi manté exactament la mateixa obsessió: rigor matemàtic, eficiència computacional i no refiar-se mai d'un sensor fins que els números quadrin de debò.
+Desenvolupat amb l'enfocament analític d'un estudiant d'Enginyeria Aeroespacial (segon curs) aplicant els coneixements del curs `Mobile Sensing and Robotics I` del `Dr. Cyrill Stachniss` — juntament amb mecànica estructural, CAD i FEM — a una pila completa de dron autònom. El projecte prioritza el rigor matemàtic, l'eficiència computacional i la verificació reproduïble.
 
 ## Com executar el projecte
 
