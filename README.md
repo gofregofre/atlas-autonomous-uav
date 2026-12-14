@@ -86,7 +86,7 @@ atlas-autonomous-uav/
 
 ## Technologies Used
 
-- **Robotics & Autonomy:** ROS 2 Jazzy, PX4 Autopilot (`release/1.18`, C++ EKF2), Gazebo Harmonic 8.15, Micro-XRCE-DDS, KISS-ICP v1.3.0, QGroundControl, Docker
+- **Robotics & Autonomy:** Ubuntu 24.04 (Linux), ROS 2 Jazzy, PX4 Autopilot (`release/1.18`, C++ EKF2), Gazebo Harmonic 8.15, Micro-XRCE-DDS, KISS-ICP v1.3.0, QGroundControl, Docker
 - **Programming & Verification:** Python 3, NumPy, SciPy, OpenCV, Matplotlib, Pytest (**610** GNC unit tests + **177** mechanical/report/web tests)
 - **Mechanical CAD & Structural FEM:** SolidWorks (VBA Macro + Assembly), CadQuery (OpenCASCADE), ANSYS Workbench / Mechanical (Python/IronPython scripting)
 
@@ -168,7 +168,7 @@ Un projecte integral d'enginyeria de dron autònom desenvolupat des de zero com 
 
 ## Tecnologies Utilitzades
 
-- **Robòtica i Autonomia:** ROS 2 Jazzy, PX4 Autopilot (`release/1.18`, EKF2 en C++), Gazebo Harmonic 8.15, Micro-XRCE-DDS, KISS-ICP v1.3.0, QGroundControl, Docker
+- **Robòtica i Autonomia:** Ubuntu 24.04 (Linux), ROS 2 Jazzy, PX4 Autopilot (`release/1.18`, EKF2 en C++), Gazebo Harmonic 8.15, Micro-XRCE-DDS, KISS-ICP v1.3.0, QGroundControl, Docker
 - **Programació i Verificació:** Python 3, NumPy, SciPy, OpenCV, Matplotlib, Pytest (**610** tests unitaris GNC + **177** tests de mecànica/informe/web)
 - **CAD Mecànic i FEM Estructural:** SolidWorks (Macro VBA + Assemblatge), CadQuery (OpenCASCADE), ANSYS Workbench / Mechanical (scripts Python/IronPython)
 
