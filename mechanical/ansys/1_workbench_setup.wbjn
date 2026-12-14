@@ -1,0 +1,73 @@
+# encoding: utf-8
+# ATLAS - Lil-Hopper - Tasca 4.2 - Workbench 2025 R1 journal (IronPython 2.7)
+# Us: Workbench -> File > Scripting > Run Script File... -> aquest fitxer.
+# Fa: crea Static Structural, material CF_3K_T300 (Engineering Data), importa brac.STEP,
+#     obre Mechanical i hi executa 2_mechanical_brac.py (tot l'estudi + export).
+# Requisit: aquesta carpeta "ansys" (amb brac.STEP i 2_mechanical_brac.py) a Baixades,
+#           Escriptori o Documents. Si no la troba, edita CARPETA a sota.
+import os
+
+CARPETA = ""   # <- nomes si cal: r"C:\Users\<usuari>\Downloads\ansys"
+
+def _troba_carpeta():
+    cands = []
+    if CARPETA:
+        cands.append(CARPETA)
+    try:
+        cands.append(os.path.dirname(os.path.abspath(__file__)))
+    except Exception:
+        pass
+    up = os.environ.get("USERPROFILE", "")
+    for sub in ("Downloads", "Desktop", "Documents", os.path.join("OneDrive", "Desktop"),
+                os.path.join("OneDrive", "Documents"), "Baixades", "Escritorio", "Descargas"):
+        for nom in ("ansys", os.path.join("atlas-lilhopper", "ansys")):
+            cands.append(os.path.join(up, sub, nom))
+    for c in cands:
+        if os.path.isfile(os.path.join(c, "brac.STEP")) and os.path.isfile(os.path.join(c, "2_mechanical_brac.py")):
+            return c
+    raise Exception("ATLAS: no trobo la carpeta 'ansys' amb brac.STEP i 2_mechanical_brac.py. "
+                    "Edita CARPETA al principi del journal. Provat: " + "; ".join(cands))
+
+DIR = _troba_carpeta()
+OUT = os.path.join(DIR, "results")
+if not os.path.isdir(OUT):
+    os.makedirs(OUT)
+
+# ---- sistema Static Structural
+template1 = GetTemplate(TemplateName="Static Structural", Solver="ANSYS")
+system1 = template1.CreateSystem()
+
+# ---- material (FONT: Customised Composites TDS 200T-3K-T300-42%RW; Easy Composites TDS densitat)
+engineeringData1 = system1.GetContainer(ComponentName="Engineering Data")
+matl1 = engineeringData1.CreateMaterial(Name="CF_3K_T300")
+matlProp1 = matl1.CreateProperty(Name="Density")
+matlProp1.SetData(Variables=["Density"], Values=[["1407 [kg m^-3]"]])
+matlProp2 = matl1.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                                 Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+matlProp2.SetData(Variables=["Young's Modulus"], Values=[["55200 [MPa]"]])
+matlProp2.SetData(Variables=["Poisson's Ratio"], Values=[["0.1"]])
+try:
+    p3 = matl1.CreateProperty(Name="Tensile Ultimate Strength")
+    p3.SetData(Variables=["Tensile Ultimate Strength"], Values=[["645 [MPa]"]])
+    p4 = matl1.CreateProperty(Name="Compressive Ultimate Strength")
+    p4.SetData(Variables=["Compressive Ultimate Strength"], Values=[["615 [MPa]"]])
+except:
+    pass  # opcionals (no afecten la solucio lineal)
+
+# ---- geometria
+geometry1 = system1.GetContainer(ComponentName="Geometry")
+geometry1.SetFile(FilePath=os.path.join(DIR, "brac.STEP"))
+
+# ---- Mechanical + script
+modelComponent1 = system1.GetComponent(Name="Model")
+modelComponent1.Refresh()
+model1 = system1.GetContainer(ComponentName="Model")
+model1.Edit()
+
+f = open(os.path.join(DIR, "2_mechanical_brac.py"), "r")
+codi = f.read()
+f.close()
+codi = "OUT_DIR = r'%s'\n" % OUT + codi
+model1.SendCommand(Language="Python", Command=codi)
+
+Save(FilePath=os.path.join(DIR, "atlas_brac.wbpj"), Overwrite=True)

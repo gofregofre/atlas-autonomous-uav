@@ -1,0 +1,63 @@
+# Obstacles fixos de la "zona de combat" (Fita 5), en ENU del món de Gazebo (metres, graus).
+# Única font de veritat: els fan servir el launch que els crea a Gazebo, el jutge (nav_monitor)
+# i els tests. Geometria de cada tipus: drone_slam_nav/obstacles.py (tot són caixes).
+#
+# Per què hi són: l'odometria LiDAR (KISS-ICP) necessita superfícies VERTICALS al voltant.
+# A baylands amb només les 4 columnes acumulava 3,7–4,8 m d'error en un quadrat de 39 m;
+# amb parets de prova a ≈ 10 m i sense terra al núvol, 0,1–0,15 m (Fase 22, 2026-12-05).
+#
+# Les columnes de colors (config/beacons.yaml) NO es creen a la Fita 5: queden per a les Fites 2–4
+# (abans/després). Els obstacles de l'anell interior (6–9 m) fan ara de "coses a esquivar".
+#
+# Regles de disposició (les comprova test/test_obstacles.py):
+#   - planta a ≥ 2 m del quadrat de ±4 m i de l'origen;
+#   - ≥ 0,5 m de la superfície de les columnes (±6, ±6), per si algun dia es creen totes dues coses;
+#   - distribució ASIMÈTRICA (un entorn simètric confon l'ICP) i en totes les direccions.
+#
+# Camps comuns: name, type, x, y, yaw_deg (gir al voltant de z), z (cota del terra, per defecte 0).
+# Tipus: t_wall (count, height) · container (length 6.06|12.19, levels, colors)
+#        ruined_wall (heights: llista d'alçades de trams d'1 m, 0 = forat; thickness)
+#        vehicle (kind truck|car, color) · sandbags (length)
+#        apc (turret_deg) · building_frame (spacing, slab_z) · hesco (count, height)
+world: baylands
+bury: 1.0   # m que s'enterren les caixes que toquen el terra (el terreny no és pla)
+
+obstacles:
+  # ---- Anell interior (6–9 m): el que el planificador ha d'esquivar ----
+  # Nord: blindat 8×8 cremat, torreta girada i una roda arrencada
+  - {name: apc_burnt_n, type: apc, x: -0.5, y: 7.6, yaw_deg: 0, turret_deg: 25}
+  # Est: esquelet d'edifici; el dron pot passar entre els pilars, sota la llosa (3,4 m)
+  - {name: building_frame_e, type: building_frame, x: 8.2, y: -1.5, yaw_deg: 90}
+  # Oest: barrera de gabions de sorra de 2,2 m
+  - {name: hesco_w, type: hesco, x: -7.4, y: -1.5, yaw_deg: 90, count: 4}
+  # Sud-est: murs en T solts, desplaçats per una explosió
+  - {name: twall_loose_se, type: t_wall, x: 7.0, y: -7.6, yaw_deg: 35, count: 1}
+  - {name: twall_loose_s, type: t_wall, x: 4.6, y: -7.2, yaw_deg: -15, count: 1}
+
+  # ---- Anell exterior (9–15 m): geometria vertical per al LiDAR ----
+  # Nord: control de pas amb murs en T de 3,7 m
+  - {name: twall_checkpoint_n, type: t_wall, x: 0.5, y: 10.5, yaw_deg: 0, count: 7}
+
+  # Est: dos contenidors de 12 m apilats (5,2 m d'alt) i un de 6 m girat
+  - {name: containers_e, type: container, x: 11.5, y: -1.0, yaw_deg: 90, length: 12.19, levels: 2,
+     colors: [[0.50, 0.24, 0.14], [0.15, 0.25, 0.40]]}
+  - {name: container_ne, type: container, x: 12.5, y: 9.0, yaw_deg: 35, length: 6.06,
+     colors: [[0.30, 0.34, 0.22]]}
+
+  # Oest: edifici en ruïnes (dues parets en L, fins a 5,2 m)
+  - {name: ruin_w, type: ruined_wall, x: -10.5, y: 2.0, yaw_deg: 90,
+     heights: [4.8, 5.2, 4.4, 3.1, 1.4, 0, 0, 2.2, 4.6, 5.0, 4.2]}
+  - {name: ruin_nw, type: ruined_wall, x: -13.7, y: 7.7, yaw_deg: 0,
+     heights: [3.6, 4.2, 2.0, 0, 1.0, 3.0]}
+
+  # Sud-oest: vehicles abandonats
+  - {name: truck_sw, type: vehicle, kind: truck, x: -10.5, y: -10.0, yaw_deg: -20,
+     color: [0.29, 0.32, 0.20]}
+  - {name: car_sw, type: vehicle, kind: car, x: -4.0, y: -11.0, yaw_deg: -70,
+     color: [0.18, 0.17, 0.16]}
+
+  # Sud: parapet de sacs terrers (1,2 m: el dron hi passa per sobre a 2 m), murs en T i contenidor
+  - {name: sandbags_s, type: sandbags, x: 1.0, y: -9.0, yaw_deg: 0, length: 6.0}
+  - {name: twall_se, type: t_wall, x: 7.0, y: -11.5, yaw_deg: 20, count: 4}
+  - {name: container_s, type: container, x: -1.0, y: -14.0, yaw_deg: 10, length: 6.06,
+     colors: [[0.30, 0.34, 0.22]]}

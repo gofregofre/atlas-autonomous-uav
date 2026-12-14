@@ -1,0 +1,19 @@
+{
+  "iteracions": 255,
+  "arribat": true,
+  "final_real": [
+    8.605,
+    8.463
+  ],
+  "final_est": [
+    8.572,
+    8.527
+  ],
+  "err_rms_m": 0.046,
+  "err_max_m": 0.1538,
+  "err_max_des_iter5_m": 0.1538,
+  "png": 450,
+  "fps": 30,
+  "durada_s": 15.0,
+  "iter_per_segon": 17.0
+}

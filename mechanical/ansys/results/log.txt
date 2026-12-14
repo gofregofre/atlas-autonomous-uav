@@ -1,0 +1,19 @@
+[12:59:23] Material assignat: CF_3K_T300
+[12:59:23] Cares: 17 - extensio en y = 148.9919 (unitat interna mm)
+[12:59:23] FIX creada per geometria (cara a y = -62.50 mm, area 92.7 mm2)
+[12:59:23] LOAD creada per geometria (2 cares, centre a y = 62.50 mm)
+[12:59:24] Encastament a FIX; forca Fz = +3.567 N (empenta, cap amunt) a LOAD
+[12:59:25] Path creat (x=0, z=0, y de -62.0 a 50.0 mm)
+[12:59:27] Malla h=2.50 mm -> 4819 nodes, 770 elements. Resolent...
+[12:59:40]    VM max = 7.629 MPa - def. total max = 0.34936 mm - Fz reaccio = -3.56700000103 N - M = 445.874990198 N-mm
+[12:59:44] Malla h=1.50 mm -> 21435 nodes, 4156 elements. Resolent...
+[12:59:52]    VM max = 7.765 MPa - def. total max = 0.34943 mm - Fz reaccio = -3.56700005149 N - M = 445.874999188 N-mm
+[12:59:57] Malla h=1.00 mm -> 58773 nodes, 12130 elements. Resolent...
+[13:00:06]    VM max = 7.768 MPa - def. total max = 0.34945 mm - Fz reaccio = -3.56699992427 N - M = 445.874991924 N-mm
+[13:00:07] RESUM (F = 3.567 N, material CF_3K_T300)
+[13:00:07]   h=2.50  nodes=4819  VMmax=7.629 MPa  def=0.34936 mm
+[13:00:07]   h=1.50  nodes=21435  VMmax=7.765 MPa  def=0.34943 mm
+[13:00:07]   h=1.00  nodes=58773  VMmax=7.768 MPa  def=0.34945 mm
+[13:00:07]   Canvi entre les 2 malles mes fines: deformacio 0.00 % - VM maxim 0.04 %
+[13:00:07]   (Si el VM maxim no convergeix pero la deformacio si -> singularitat a l'encastament: es esperat)
+[13:00:07] Fitxers desats a: ansys\results

@@ -1,0 +1,48 @@
+# Zones de fum volumètric (Fita 5d, Fase 36), en ENU del món de Gazebo (metres, graus).
+#
+# QUI LLEGEIX AQUEST FITXER: només smoke_sim_node (el "món" simulat, com Gazebo).
+# El "cervell" (mapper_3d, planificador, seguidor) NO el llegeix MAI: ha de deduir el fum
+# dels senyals del LiDAR (intensitat baixa, punts dispersos) i del radar.
+#
+# Model (drone_slam_nav/smoke_core.py): cada zona és un el·lipsoide amb extinció
+#   beta(p) = beta0 · max(0, 1 − u²)^gamma   (u = 1 a la vora)
+# Visibilitat de Koschmieder V ≈ 3,912 / beta0: 0,3 -> 13 m (boira), 0,7 -> 5,6 m, 1,0 -> 3,9 m,
+# 1,2 -> 3,3 m (cortina molt densa).
+#
+# Camps de cada zona: name, x, y, z (centre), rx, ry, rz (semieixos), yaw_deg, beta0 (1/m), gamma.
+# S'escull l'escenari amb el paràmetre `scenario` del node.
+
+params:
+  max_range: 30.0      # m (abast del LiDAR; R_eff dels rajos sense impacte, correcció D5)
+  min_range: 0.5       # m
+  i0_min: 180.0        # D1: intensitat sintètica dels impactes sòlids (Gazebo no en dona)
+  i0_max: 220.0
+  p_bs_max: 0.45       # retrodispersió màxima
+  tau_bs_min: 0.15
+  sigma_bs: 0.20       # m
+  i_bs_min: 8.0        # intensitat dels retorns de fum
+  i_bs_max: 28.0
+  alpha_range: 0.30
+  t_min: 0.08
+
+scenarios:
+  # Sense fum: el núvol surt igual, només amb la intensitat sintètica (D1). Per comparar.
+  cap: []
+
+  # Escenari 1a: cortina sectorial davant de hesco_w (mur de gabions de 2,2 m a x = −7,4,
+  # y −3,64..0,64). Des de l'origen tapa 68 de les 360 columnes de l'escombrada (calculat,
+  # test_smoke_core); la cortina va de x −6,6 a −4,8 (0,27 m del mur), y −5,5..2,5 i z fins a 3,6 m.
+  sector_hesco:
+    - {name: cortina_hesco, x: -5.7, y: -1.5, z: 1.6, rx: 0.9, ry: 4.0, rz: 2.0, yaw_deg: 0,
+       beta0: 1.0, gamma: 1.0}
+
+  # Escenari 1b: cortina sectorial davant de building_frame_e (pilars a x = 8,2, llosa a 3,4 m);
+  # des de l'origen tapa 63 columnes (calculat).
+  sector_building:
+    - {name: cortina_building, x: 6.3, y: -1.5, z: 1.6, rx: 0.9, ry: 4.0, rz: 2.0, yaw_deg: 0,
+       beta0: 1.0, gamma: 1.0}
+
+  # Escenari 2 (prova de límit, NOMÉS offline/rosbag): immersió total 360° al voltant de l'origen.
+  immersio_360:
+    - {name: immersio, x: 0.0, y: 0.0, z: 2.0, rx: 14.0, ry: 14.0, rz: 6.0, yaw_deg: 0,
+       beta0: 1.0, gamma: 1.0}

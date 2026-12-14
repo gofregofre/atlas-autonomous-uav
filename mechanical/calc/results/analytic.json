@@ -1,0 +1,118 @@
+{
+  "empenta": {
+    "F_max_mesurada_N": 1.5245342338504,
+    "F_max_mesurada_gf": 155.45922754971372,
+    "throttle_max_assaig_us": 1900.0,
+    "corrent_max_A": 5.2276723194122,
+    "tensio_V": 15.897799291611,
+    "F_100_extrapolada_N": 1.7837263533660164,
+    "F_100_gf": 181.88946820433242,
+    "FS": 2.0,
+    "F_disseny_N": 3.5674527067320327
+  },
+  "geometria": {
+    "L_m": 0.125,
+    "b_m": 0.015,
+    "h_m": 0.005,
+    "b_root_m": 0.0185404,
+    "I_m4": 1.5625000000000003e-10,
+    "I_root_m4": 1.9312916666666669e-10,
+    "c_m": 0.0025,
+    "volum_braç_mm3": 11164.267078602155,
+    "massa_braç_g": 15.704402357233697
+  },
+  "material": {
+    "nom": "CF 3K 2x2 twill T300/epoxi (laminat 200T, 42% resina)",
+    "E_tension_Pa": 55200000000.0,
+    "E_flex_Pa": 60100000000.0,
+    "sigma_t_Pa": 645000000.0,
+    "sigma_c_Pa": 615000000.0,
+    "sigma_flex_Pa": 882000000.0,
+    "nu": 0.1,
+    "rho_kg_m3": 1406.6666666666665
+  },
+  "resultats": {
+    "F100": {
+      "F_N": 1.7837263533660164,
+      "sigma_encastament_MPa": 2.886337289545374,
+      "sigma_final_arrodoniment_MPa": 3.384456652687506,
+      "sigma_max_perfil_MPa": 3.3956885102872167,
+      "sigma_x10mm_MPa": 3.28205649019347,
+      "sigma_x20mm_MPa": 2.996660273654907,
+      "delta_seccio_const_mm": 0.13464118005480194,
+      "delta_seccio_var_mm": 0.13328633042839647,
+      "delta_seccio_var_Eflex_mm": 0.12241939167466698,
+      "delta_punta_braç_mm": 0.17435908801138356,
+      "FS_real_vs_sigma_c": 181.11201841301445
+    },
+    "Fdisseny": {
+      "F_N": 3.5674527067320327,
+      "sigma_encastament_MPa": 5.772674579090748,
+      "sigma_final_arrodoniment_MPa": 6.768913305375012,
+      "sigma_max_perfil_MPa": 6.7913770205744335,
+      "sigma_x10mm_MPa": 6.56411298038694,
+      "sigma_x20mm_MPa": 5.993320547309814,
+      "delta_seccio_const_mm": 0.2692823601096039,
+      "delta_seccio_var_mm": 0.26657266085679293,
+      "delta_seccio_var_Eflex_mm": 0.24483878334933395,
+      "delta_punta_braç_mm": 0.3487181760227671,
+      "FS_real_vs_sigma_c": 90.55600920650723
+    },
+    "x_pic_mm": 5.619375
+  },
+  "dinamica": {
+    "f1_Hz": 159.43482769991255,
+    "rpm_max": 23932.000000000025,
+    "f_rot_max_Hz": 398.8666666666671,
+    "m_motor_kg": 0.0095
+  },
+  "sensibilitat": {
+    "delta_mm_vs_E": {
+      "minus": 0.2961918453964365,
+      "nominal": 0.26657266085679293,
+      "plus": 0.24233878259708447
+    },
+    "sigma_MPa_vs_F": {
+      "minus": 6.11223931851699,
+      "nominal": 6.7913770205744335,
+      "plus": 7.4705147226318775
+    },
+    "delta_mm_vs_F": {
+      "minus": 0.23991539477111362,
+      "nominal": 0.26657266085679293,
+      "plus": 0.29322992694247224
+    }
+  },
+  "braç_real": {
+    "b_mm": 10.25,
+    "h_mm": 3.3,
+    "L_mm": 93.61788950189396,
+    "s_encastament_mm": 23.229981925580553,
+    "s_extrem_mm": 116.84787142747452,
+    "F_N": 3.5674527067320327,
+    "sigma_MPa": 17.952154447467418,
+    "delta_extrem_mm": 0.5758243046709631,
+    "FS_vs_sigma_c": 34.25772665891701,
+    "f1_Hz": 121.96356253578094,
+    "m_braç_lliure_g": 4.454385991444865,
+    "massa_frame_g": 25.8717915148713,
+    "area_frame_mm2": 5572.094401342056,
+    "sensibilitat_h": {
+      "minus": {
+        "h_mm": 2.9699999999999998,
+        "sigma_MPa": 22.16315363884866,
+        "delta_mm": 0.789882448108317
+      },
+      "nominal": {
+        "h_mm": 3.3,
+        "sigma_MPa": 17.952154447467418,
+        "delta_mm": 0.5758243046709631
+      },
+      "plus": {
+        "h_mm": 3.63,
+        "sigma_MPa": 14.836491278898686,
+        "delta_mm": 0.4326253228181539
+      }
+    }
+  }
+}

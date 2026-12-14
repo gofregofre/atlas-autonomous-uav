@@ -1,0 +1,8 @@
+[INFO] [1796513943.431732160] [offboard_test]: Objectiu ENU (2.50, -5.50, 2.00), speed 0.7 m/s, gir màx 30 °/s -> NED (-5.5, 2.5, -2.0)
+[INFO] [1796513944.277890824] [offboard_test]: Posició inicial NED (-4.46, -4.81, -2.00), yaw NED 93.7 deg
+[INFO] [1796513944.279032007] [offboard_test]: ESPERA_POSICIO -> ESCALFAMENT
+[INFO] [1796513945.277759461] [offboard_test]: ESCALFAMENT -> ACTIVAR
+[INFO] [1796513945.377700549] [offboard_test]: ACTIVAR -> ENLAIRAR
+[INFO] [1796513945.477785358] [offboard_test]: ENLAIRAR -> ANAR_A_PUNT
+[INFO] [1796513956.978408051] [offboard_test]: Objectiu assolit. Posició ENU (2.35, -5.45, 2.00). Mantinc la posició (Ctrl+C per sortir; aterra amb QGC).
+[INFO] [1796513956.980189285] [offboard_test]: ANAR_A_PUNT -> MANTENIR

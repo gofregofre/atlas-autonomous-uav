@@ -1,0 +1,17 @@
+{
+  "deck": {
+    "volume_mm3": 17328.636225465925,
+    "mass_g": 22.007368006341725
+  },
+  "underplate": {
+    "volume_mm3": 10589.999109430859,
+    "mass_g": 13.449298868977191
+  },
+  "mast": {
+    "volume_mm3": 13326.672358615724,
+    "mass_g": 16.92487389544197
+  },
+  "total_mass_g": 52.381540770760886,
+  "scan_plane_above_frame_mm": 54.0,
+  "deck_prop_clearance_mm": 3.800291544569987
+}

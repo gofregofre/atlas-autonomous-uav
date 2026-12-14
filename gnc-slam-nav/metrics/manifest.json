@@ -1,0 +1,313 @@
+[
+ {
+  "fitxer": "G1_gazebo_hesco_3a_persona.mp4",
+  "presa": "G1",
+  "origen": "vol NOU c2g1 (2026-12-11), captura en directe de Gazebo; tall 70,0-84,0 s; bag de trajectòria media_export/bags/c2_g1",
+  "durada_s": 14.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 1.0,
+  "sha256": "1e8f80433d2ed24bab574a3dca84b406d52c7b63fb699ccf889257a042870ce5"
+ },
+ {
+  "fitxer": "G2_rviz_voxels_construint.mp4",
+  "presa": "G2",
+  "origen": "rosbag media_export/bags/c2_g2 (vol NOU c2m, 2026-12-11)",
+  "durada_s": 15.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 3.0,
+  "sha256": "486760bb30e4cd4a6bf4367517fde2f35954bc0e8b53274006d551d9fd188e26"
+ },
+ {
+  "fitxer": "G3_fum_A_lidar_sol.mp4",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=false; t*=62,0 s",
+  "durada_s": 8.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 1.0,
+  "sha256": "f1b4b46b1bac3aa33dbdef679ea693de487d3cca51dc3c9faefcbda226ed9c41"
+ },
+ {
+  "fitxer": "G3_fum_A_lidar_sol.png",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=false; t*=62,0 s",
+  "durada_s": null,
+  "resolucio": "1920x1080",
+  "fps": null,
+  "factor_replay": 1.0,
+  "sha256": "68d85d5c72c3609c8f29793a3a3393bdbb0605fdcf46fab148232cab70bc7331"
+ },
+ {
+  "fitxer": "G3_fum_A_lidar_sol_t72.mp4",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=false; t*=72,0 s (2n instant)",
+  "durada_s": 8.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 1.0,
+  "sha256": "96f7ed031b4165db9444017e42b4d361bdb0047ff3fcac18869688deb530bb25"
+ },
+ {
+  "fitxer": "G3_fum_A_lidar_sol_t72.png",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=false; t*=72,0 s (2n instant)",
+  "durada_s": null,
+  "resolucio": "1920x1080",
+  "fps": null,
+  "factor_replay": 1.0,
+  "sha256": "e8a3847de9b0845874d7d97bfeeecb41ad41edd0c075ad338953301e2e041320"
+ },
+ {
+  "fitxer": "G3_fum_B_fusio.mp4",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=true; t*=62,0 s",
+  "durada_s": 8.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 1.0,
+  "sha256": "8e237df6d318e8bb8cc216ab8fd14e62c4c6959d642a5e6d62324bba6147b888"
+ },
+ {
+  "fitxer": "G3_fum_B_fusio.png",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=true; t*=62,0 s",
+  "durada_s": null,
+  "resolucio": "1920x1080",
+  "fps": null,
+  "factor_replay": 1.0,
+  "sha256": "93cc246647b8a7d77ae54e89f216a37eaf196cf135b612394f51faa18b48a236"
+ },
+ {
+  "fitxer": "G3_fum_B_fusio_t72.mp4",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=true; t*=72,0 s (2n instant)",
+  "durada_s": 8.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 1.0,
+  "sha256": "69755a62e113caf45748f1f4b25c95f104833f5861f88254725cec6a08859223"
+ },
+ {
+  "fitxer": "G3_fum_B_fusio_t72.png",
+  "presa": "G3",
+  "origen": "rosbag media_export/bags/d1_g3 (vol NOU d1m) -> nodes reals 5d fora de línia, use_radar=true; t*=72,0 s (2n instant)",
+  "durada_s": null,
+  "resolucio": "1920x1080",
+  "fps": null,
+  "factor_replay": 1.0,
+  "sha256": "da412d82bfc5a2d69be69df9f53ee45a703f2f5dff1e3a4892b0b1e19a6cfa37"
+ },
+ {
+  "fitxer": "G4_rviz_fita4_zenital.mp4",
+  "presa": "G4",
+  "origen": "rosbag media_export/bags/fita4_g4 (vol NOU Fita 4, 2026-12-11)",
+  "durada_s": 15.0,
+  "resolucio": "1920x1080",
+  "fps": 30.0,
+  "factor_replay": 3.0,
+  "sha256": "c84d25f6998d109ff26d6623ec0eec9b60ebb23a9c4628f4e767576e37204579"
+ },
+ {
+  "fitxer": "G6_5a_rutaE_traj.csv",
+  "presa": "G6",
+  "origen": "vols_fita5/vig_v2c.csv + ev_v2c.csv (vol v2c)",
+  "durada_s": 117.35,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "b29e9dfdd1a1231916cab7bedccd5058ac21075d1bc0c050f0907674d4c2228b"
+ },
+ {
+  "fitxer": "G6_5b_jamming_events.json",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "c2be67ba12fa9e76d95173ea6bb4c0696bb03e20362447c0fda04785c556b392"
+ },
+ {
+  "fitxer": "G6_5b_jamming_fdir.csv",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": 154.5,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "be91f64ea0d5255b6f953773f5739ac1584fb62fe96a6d6bcc61cdece52852c6"
+ },
+ {
+  "fitxer": "G6_5b_rana_events.json",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "f52aa7faa63af99f0480221ccf7f7e24776832c72e891270e7b43ca2d079d5d0"
+ },
+ {
+  "fitxer": "G6_5b_rana_fdir.csv",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": 154.55,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "4494e1c4730e712de5d6885acd7918f48f2c8f8f382cb9f2ba3b949e6899087c"
+ },
+ {
+  "fitxer": "G6_5b_salt10_events.json",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "6fc74814192ef8a9518b932edc2d7051b4d71799f22af2f56380caad03a04092"
+ },
+ {
+  "fitxer": "G6_5b_salt10_fdir.csv",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": 154.7,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "89699003df33d29e2bcdc4235b52ab2040a80b5d3082b1fff6fb7745ed5219c2"
+ },
+ {
+  "fitxer": "G6_5b_subporta_events.json",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "83a1a9537a7a23a5c57090ca335a80f0d867a016f5ffe28cbefdcc9bb9af3df6"
+ },
+ {
+  "fitxer": "G6_5b_subporta_fdir.csv",
+  "presa": "G6",
+  "origen": "logs del jutge fdir_monitor dels vols d'atac reals (jamming_v2, step, step35, rana_bullida)",
+  "durada_s": 155.2,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "2596c1f1c1d1162b986bc4676182391ee5d6e75055e9ffdddef83d8cac42a045"
+ },
+ {
+  "fitxer": "G6_5c_c2_traj.csv",
+  "presa": "G6",
+  "origen": "teaser_atlas/logs_5c/vig_c2.csv + ev_c2.csv (vol c2 de la captura 07)",
+  "durada_s": 59.75,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "1513a0f5e40ffcf05fc881ef9520817b53a28362e8e187bf9aa75e5ee841bc91"
+ },
+ {
+  "fitxer": "G6_5c_c2m_nou_traj.csv",
+  "presa": "G6",
+  "origen": "media_export/vols/c2m/vig_c2m.csv (vol NOU c2m, el de G2)",
+  "durada_s": 69.55,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "e0893daa50b9647e02df40bf0421d53ed5b51935589a9a478788c66778621c4f"
+ },
+ {
+  "fitxer": "G6_fita4_balises.csv",
+  "presa": "G6",
+  "origen": "rosbag media_export/bags/fita4_g4 (vol NOU Fita 4)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "46b1ddedc54270d747bff9434da94041431ff7d1922cf2d845f4bc0f00b8a407"
+ },
+ {
+  "fitxer": "G6_fita4_mapa.png",
+  "presa": "G6",
+  "origen": "rosbag media_export/bags/fita4_g4 (vol NOU Fita 4)",
+  "durada_s": null,
+  "resolucio": "300x300",
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "753ebc1437f6a6888e26a9908ccf275d9716bea0b7c8e0d23955c756a5fea719"
+ },
+ {
+  "fitxer": "G6_fita4_mapa.yaml",
+  "presa": "G6",
+  "origen": "rosbag media_export/bags/fita4_g4 (vol NOU Fita 4)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "24f8a95fde17b23296aff7dc4c0952ee1cf0a8841eaa160d62a389e3b602ba08"
+ },
+ {
+  "fitxer": "G6_fita4_traj.csv",
+  "presa": "G6",
+  "origen": "rosbag media_export/bags/fita4_g4 (vol NOU Fita 4)",
+  "durada_s": 45.95,
+  "resolucio": null,
+  "fps": 20.0,
+  "factor_replay": null,
+  "sha256": "ab09ab856518f99485ed913b5a167d5d8d8045cd05c6635070106c29a4fc0a8b"
+ },
+ {
+  "fitxer": "METRIQUES.md",
+  "presa": "METRIQUES",
+  "origen": "fer_metriques.py",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "24b1b0aefa63ccfb7970d7c0d2a7ab43c416f42b6e606e82fb250c572a13b6cd"
+ },
+ {
+  "fitxer": "README.md",
+  "presa": "README",
+  "origen": "escrit a mà",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "4d6943f69b9d97a36cc038af55391b564fe1cbb32c758fc2cf0345b1abe03ec2"
+ },
+ {
+  "fitxer": "g5_info.json",
+  "presa": "G5",
+  "origen": "g5_prototip.py (llavor 7)",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "0a7b4223277dcd0463c49c07f363b87c833edd7a89f1acc768dc68c5ceb1ee1a"
+ },
+ {
+  "fitxer": "metriques_g6.json",
+  "presa": "METRIQUES",
+  "origen": "recalculat pels scripts de media_export/",
+  "durada_s": null,
+  "resolucio": null,
+  "fps": null,
+  "factor_replay": null,
+  "sha256": "763f245248a705fae49d8b50f849044244bf4ce76276931e407d10af9c32f3e9"
+ },
+ {
+  "fitxer": "G5_matplotlib_prototip/0000.png…0449.png",
+  "presa": "G5",
+  "origen": "g5_prototip.py (prototip corregit, llavor 7), 450 PNG",
+  "durada_s": 15.0,
+  "resolucio": "1920x1080",
+  "fps": 30,
+  "factor_replay": null,
+  "sha256": "3e3133b6b3991e4e809ae0bd27203c21c943c2a85c90e50ab9d25d122550f38d",
+  "nota_sha256": "sha256 de la concatenació (en ordre) dels sha256 hex de cada PNG"
+ }
+]

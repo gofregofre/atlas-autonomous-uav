@@ -1,0 +1,467 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-07-15-39-01-424934-LDrone-142729
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [create-1]: process started with pid [142734]
+[INFO] [create-2]: process started with pid [142735]
+[INFO] [create-3]: process started with pid [142736]
+[INFO] [create-4]: process started with pid [142737]
+[INFO] [create-5]: process started with pid [142738]
+[INFO] [create-6]: process started with pid [142739]
+[INFO] [create-7]: process started with pid [142740]
+[INFO] [create-8]: process started with pid [142741]
+[INFO] [create-9]: process started with pid [142742]
+[INFO] [create-10]: process started with pid [142743]
+[INFO] [create-11]: process started with pid [142744]
+[INFO] [create-12]: process started with pid [142745]
+[INFO] [create-13]: process started with pid [142746]
+[INFO] [create-14]: process started with pid [142747]
+[INFO] [create-15]: process started with pid [142748]
+[INFO] [ground_truth-16]: process started with pid [142749]
+[INFO] [parameter_bridge-17]: process started with pid [142750]
+[INFO] [ground_filter-18]: process started with pid [142751]
+[INFO] [lidar_stabilizer-19]: process started with pid [142752]
+[INFO] [kiss_icp_node-20]: process started with pid [142753]
+[INFO] [odom_monitor-21]: process started with pid [142754]
+[INFO] [nav_monitor-22]: process started with pid [142755]
+[INFO] [ev_publisher-23]: process started with pid [142756]
+[INFO] [ev_monitor-24]: process started with pid [142757]
+[INFO] [vigilant-25]: process started with pid [142758]
+[INFO] [waypoint_flyer-26]: process started with pid [142761]
+[INFO] [fdir_node-27]: process started with pid [142768]
+[INFO] [fdir_monitor-28]: process started with pid [142773]
+[INFO] [ros2-29]: process started with pid [142780]
+[kiss_icp_node-20] [INFO] [1796657941.727304685] [kiss_icp_node]: Initializing parameters
+[kiss_icp_node-20] [INFO] [1796657941.727464225] [kiss_icp_node]: 	Base frame: 
+[kiss_icp_node-20] [INFO] [1796657941.727492125] [kiss_icp_node]: 	LiDAR odometry frame: odom_lidar
+[kiss_icp_node-20] [INFO] [1796657941.727516475] [kiss_icp_node]: 	Publish odometry transform: 0
+[kiss_icp_node-20] [INFO] [1796657941.727537735] [kiss_icp_node]: 	Invert odometry transform: 0
+[kiss_icp_node-20] [INFO] [1796657941.727565945] [kiss_icp_node]: 	Publish debug clouds: 0
+[kiss_icp_node-20] [INFO] [1796657941.727587405] [kiss_icp_node]: 	Position covariance: 0.10
+[kiss_icp_node-20] [INFO] [1796657941.727612716] [kiss_icp_node]: 	Orientation covariance: 0.10
+[kiss_icp_node-20] [INFO] [1796657941.727634776] [kiss_icp_node]: 	Max range: 30.00
+[kiss_icp_node-20] [INFO] [1796657941.727659406] [kiss_icp_node]: 	Min range: 0.50
+[kiss_icp_node-20] [INFO] [1796657941.727689066] [kiss_icp_node]: 	Deskew: 0
+[kiss_icp_node-20] [INFO] [1796657941.727711956] [kiss_icp_node]: 	Voxel size: 1.00
+[kiss_icp_node-20] [INFO] [1796657941.727737846] [kiss_icp_node]: 	Max points per voxel: 20
+[kiss_icp_node-20] [INFO] [1796657941.727760936] [kiss_icp_node]: 	Initial threshold: 2.00
+[kiss_icp_node-20] [INFO] [1796657941.727781966] [kiss_icp_node]: 	Min motion threshold: 0.10
+[kiss_icp_node-20] [INFO] [1796657941.727809476] [kiss_icp_node]: 	Max number of iterations: 500
+[kiss_icp_node-20] [INFO] [1796657941.727829176] [kiss_icp_node]: 	Convergence criterion: 0.00
+[kiss_icp_node-20] [INFO] [1796657941.727849006] [kiss_icp_node]: 	Max number of threads: 0
+[create-3] [INFO] [1796657941.831172725] [create_hesco_w]: Entity creation successful.
+[parameter_bridge-17] [INFO] [1796657941.927492612] [lidar3d_bridge]: Creating GZ->ROS Bridge: [/lidar3d/points (gz.msgs.PointCloudPacked) -> /lidar3d/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[create-12] [INFO] [1796657941.937556705] [create_car_sw]: Entity creation successful.
+[kiss_icp_node-20] [INFO] [1796657941.951653421] [kiss_icp_node]: KISS-ICP ROS 2 odometry node initialized
+[create-11] [INFO] [1796657942.045279269] [create_truck_sw]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 142736]
+[INFO] [create-12]: process has finished cleanly [pid 142745]
+[create-13] [INFO] [1796657942.146286390] [create_sandbags_s]: Entity creation successful.
+[INFO] [create-11]: process has finished cleanly [pid 142744]
+[create-8] [INFO] [1796657942.244993204] [create_container_ne]: Entity creation successful.
+[nav_monitor-22] [INFO] [1796657942.277481781] [nav_monitor]: Columnes: [] (radi 0.0 m); obstacles: 15 (98 caixes); dron de radi 0.386 m. Esperant /ground_truth/pose...
+[INFO] [create-13]: process has finished cleanly [pid 142746]
+[create-4] [INFO] [1796657942.344631022] [create_twall_loose_se]: Entity creation successful.
+[ground_filter-18] [INFO] [1796657942.395741199] [ground_filter]: /lidar3d/points -> /lidar3d/points_filtered: fora els punts amb z anivellada < -1.0 m respecte del LiDAR i els no finits; anivellar amb PX4: sí
+[INFO] [create-8]: process has finished cleanly [pid 142741]
+[ev_monitor-24] [INFO] [1796657942.435880011] [ev_monitor]: Jutge de /fmu/in/vehicle_visual_odometry contra /fmu/out/vehicle_odometry (porta posició 5.0σ, yaw 2.6σ)
+[create-9] [INFO] [1796657942.444916661] [create_ruin_w]: Entity creation successful.
+[fdir_node-27] [INFO] [1796657942.461022393] [fdir_node]: FDIR engegat: sigma_r 0.15 m, residu sense tendència [t-6, t-1.5] s, límit absolut 0.75 m, escalfament 10 s, ordre 43006 cada 50 ms, marge després de l'ACK 30 ms, porta EV TANCADA
+[fdir_node-27] [INFO] [1796657942.462247447] [fdir_node]: None -> ARRENCANT | motiu - | residu cru cap (base 0.000 m), NIS cap, NIS mitjà cap, últim GPS fa cap, flags (gnss_pos, ev_pos) None
+[INFO] [create-4]: process has finished cleanly [pid 142737]
+[vigilant-25] [INFO] [1796657942.500748104] [vigilant]: Vigilant engegat: límit 1.0 m (alçada 0.5 m), csv /workspace/vols_fita5/vig_atac_jamming_v2.csv, mode FDIR (estat a /fdir/state). Espero dades amb el dron DESARMAT per fixar el desplaçament.
+[create-10] [INFO] [1796657942.545135240] [create_ruin_nw]: Entity creation successful.
+[INFO] [create-9]: process has finished cleanly [pid 142742]
+[create-7] [INFO] [1796657942.645518849] [create_containers_e]: Entity creation successful.
+[INFO] [create-10]: process has finished cleanly [pid 142743]
+[fdir_monitor-28] [INFO] [1796657942.717667086] [fdir_monitor]: Jutge FDIR engegat (csv /workspace/vols_fita5/fdir_atac_jamming_v2.csv)
+[create-1] [INFO] [1796657942.745761698] [create_apc_burnt_n]: Entity creation successful.
+[INFO] [create-7]: process has finished cleanly [pid 142740]
+[ground_truth-16] [INFO] [1796657942.778827327] [ground_truth]: Escoltant Gazebo '/world/baylands/pose/info' (model 'x500_lidar3d_0') -> /ground_truth/pose
+[create-2] [INFO] [1796657942.846130078] [create_building_frame_e]: Entity creation successful.
+[INFO] [create-1]: process has finished cleanly [pid 142734]
+[create-14] [INFO] [1796657942.946526718] [create_twall_se]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 142735]
+[create-15] [INFO] [1796657943.046706716] [create_container_s]: Entity creation successful.
+[INFO] [create-14]: process has finished cleanly [pid 142747]
+[lidar_stabilizer-19] [INFO] [1796657943.138860159] [lidar_stabilizer]: /lidar3d/points_filtered -> /lidar3d/points_stabilized (actitud de PX4); /kiss/odometry -> /lidar_odom/odometry (gir desfet)
+[create-5] [INFO] [1796657943.146886915] [create_twall_loose_s]: Entity creation successful.
+[INFO] [create-15]: process has finished cleanly [pid 142748]
+[waypoint_flyer-26] [INFO] [1796657943.175282479] [waypoint_flyer]: Ruta de 8 punts: (2.00, 4.50), (-4.00, 4.50), (-4.80, -4.50), (2.50, -5.50), (5.50, -1.50), (8.20, -1.50), (5.50, -1.50), (0.00, 0.00) (altitud 2.0 m, speed 0.7 m/s, gir 30 °/s, pause 3.0 s, hold 8.0 s)
+[ros2-29] Waiting for at least 1 matching subscription(s)...
+[ev_publisher-23] [INFO] [1796657943.194087370] [ev_publisher]: /lidar_odom/odometry -> /fmu/in/vehicle_visual_odometry (NED); σ xy 0.1 m, σ yaw 2.0°, ancoratge EKF2; porta EV TANCADA (gate_topic /fdir/ev_gate, ombra /ev/shadow_odometry)
+[waypoint_flyer-26] [INFO] [1796657943.226341256] [waypoint_flyer]: No prenc el control fins d'aquí a 45 s (start_delay)
+[create-6] [INFO] [1796657943.247136814] [create_twall_checkpoint_n]: Entity creation successful.
+[INFO] [create-5]: process has finished cleanly [pid 142738]
+[INFO] [create-6]: process has finished cleanly [pid 142739]
+[fdir_monitor-28] [INFO] [1796657943.504337928] [fdir_monitor]: desplaçament realitat-PX4 fixat (-0.00, 0.01, -0.59) m (nord, est, amunt)
+[vigilant-25] [INFO] [1796657943.541848362] [vigilant]: ESPERANT -> PREPARAT: desplaçament real-PX4 a terra (0.01, -0.00, z -0.59) m
+[ros2-29] Waiting for at least 1 matching subscription(s)...
+[ros2-29] publisher: beginning loop
+[ros2-29] publishing #1: std_msgs.msg.String(data='after_arm 24 jamming')
+[ros2-29] 
+[odom_monitor-21] [WARN] [1796657945.183564289] [odom_monitor]: Esperant ancoratge: calen /kiss/odometry, /ground_truth/pose i /lidar3d/points recents
+[INFO] [ros2-29]: process has finished cleanly [pid 142780]
+[kiss_icp_node-20] [WARN] [1796657945.717285341] [kiss_icp_node]: Field 't', 'timestamp', 'time_stamp', or 'time'  does not exist. Disabling scan deskewing
+[odom_monitor-21] [INFO] [1796657945.723866892] [odom_monitor]: Ancorat: pose real x -0.000 y 0.000 z -0.099 m, yaw 0.0°
+[odom_monitor-21] [INFO] [1796657947.109739169] [odom_monitor]: error xy 0.005 m | z +0.569 m | yaw  -0.00° | dist   0.0 m, deriva - | n=13: RMS xy 0.004 m (màx 0.01), RMS yaw  0.01° (màx  0.0°), màx |dz| 0.59 m | latència KISS mitja   5.8 ms (màx   7.8) |  7.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657947.221656016] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_truth-16] [INFO] [1796657947.720656373] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.01,   0.01) yaw    -0.2° | dyaw(PX4-Gz)   -0.2°  [heading_good=False]
+[odom_monitor-21] [INFO] [1796657949.110096639] [odom_monitor]: error xy 0.006 m | z +0.556 m | yaw  -0.01° | dist   0.0 m, deriva - | n=33: RMS xy 0.004 m (màx 0.01), RMS yaw  0.01° (màx  0.0°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657951.109943495] [odom_monitor]: error xy 0.012 m | z +0.559 m | yaw  -0.07° | dist   0.0 m, deriva - | n=53: RMS xy 0.005 m (màx 0.01), RMS yaw  0.03° (màx  0.1°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657952.221143757] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_filter-18] [INFO] [1796657952.304487090] [ground_filter]: 9.0 Hz | conservats 82.4 % (4747 de 5760 punts/núvol) | càlcul p50 1.3 ms, màx 2.3 ms | repetits descartats 0
+[ground_filter-18] [WARN] [1796657952.305536674] [ground_filter]: 1 de 90 núvols anivellats amb roll = pitch = 0 (sense actitud de PX4 recent)
+[ev_monitor-24] [INFO] [1796657952.372013852] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796657952.402100660] [fdir_node]: ARRENCANT | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 687 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796657952.719893952] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.00,   0.01) yaw    -0.7° | dyaw(PX4-Gz)   -0.7°  [heading_good=False]
+[lidar_stabilizer-19] [INFO] [1796657953.067820702] [lidar_stabilizer]: núvols 9.0 Hz (p50 0.9 ms, màx 1.4 ms) | odometria 6.9 Hz, sense parella 0
+[lidar_stabilizer-19] [WARN] [1796657953.068859375] [lidar_stabilizer]: 1 núvols DESCARTATS (cap actitud de PX4 recent)
+[odom_monitor-21] [INFO] [1796657953.110545151] [odom_monitor]: error xy 0.013 m | z +0.549 m | yaw  -0.11° | dist   0.0 m, deriva - | n=73: RMS xy 0.005 m (màx 0.01), RMS yaw  0.06° (màx  0.1°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [WARN] [1796657953.125966772] [ev_publisher]: Res enviat a PX4 en 10 s (sense hora 0, vells 0, sense ancoratge 75)
+[ev_publisher-23] [INFO] [1796657954.220301337] [ev_publisher]: Ancorat a l'EKF2: posició ENU (0.015, 0.029, 0.439) m, desplaçament (0.023, 0.036, 0.769) m
+[fdir_node-27] [INFO] [1796657954.242328430] [fdir_node]: FDIR vigilant (residu GPS-LiDAR ara 0.043 m, origen (37.41217303713542, -121.998878702777))
+[fdir_node-27] [INFO] [1796657954.243258913] [fdir_node]: ARRENCANT -> NOMINAL | motiu - | residu cru 0.043 m (base 0.000 m), NIS cap, NIS mitjà cap, últim GPS fa 9 ms, flags (gnss_pos, ev_pos) (True, False)
+[odom_monitor-21] [INFO] [1796657955.109813741] [odom_monitor]: error xy 0.011 m | z +0.523 m | yaw  -0.13° | dist   0.0 m, deriva - | n=93: RMS xy 0.006 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657957.109800531] [odom_monitor]: error xy 0.011 m | z +0.527 m | yaw  -0.11° | dist   0.0 m, deriva - | n=113: RMS xy 0.007 m (màx 0.01), RMS yaw  0.09° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657957.221511876] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_truth-16] [INFO] [1796657957.719651197] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.02,   0.01) yaw    -0.6° | dyaw(PX4-Gz)   -0.6°  [heading_good=False]
+[odom_monitor-21] [INFO] [1796657959.110240439] [odom_monitor]: error xy 0.010 m | z +0.547 m | yaw  -0.06° | dist   0.0 m, deriva - | n=133: RMS xy 0.007 m (màx 0.01), RMS yaw  0.09° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657961.110006393] [odom_monitor]: error xy 0.009 m | z +0.526 m | yaw  -0.06° | dist   0.0 m, deriva - | n=153: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657962.221835451] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_filter-18] [INFO] [1796657962.304534421] [ground_filter]: 10.0 Hz | conservats 82.7 % (4761 de 5760 punts/núvol) | càlcul p50 1.3 ms, màx 2.2 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796657962.372470403] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796657962.402251191] [fdir_node]: NOMINAL | residu GPS-LiDAR: 81 mostres, RMS 0.034 m, màx 0.073 m (NIS màx 0.2; sospita > 5,99) | silenci GPS màx 37 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796657962.720284771] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.02,   0.01) yaw    -0.5° | dyaw(PX4-Gz)   -0.5°  [heading_good=False]
+[lidar_stabilizer-19] [INFO] [1796657963.068140349] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.9 ms, màx 1.3 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796657963.110161206] [odom_monitor]: error xy 0.007 m | z +0.500 m | yaw  -0.05° | dist   0.0 m, deriva - | n=173: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx   7.8) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796657963.126192328] [ev_publisher]: porta TANCADA: ombra 9.0 Hz, res a PX4 en 10 s
+[odom_monitor-21] [INFO] [1796657965.109817195] [odom_monitor]: error xy 0.008 m | z +0.532 m | yaw  -0.09° | dist   0.0 m, deriva - | n=193: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657967.109748312] [odom_monitor]: error xy 0.009 m | z +0.533 m | yaw  -0.09° | dist   0.0 m, deriva - | n=213: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657967.221614708] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_truth-16] [INFO] [1796657967.720268248] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: ( -0.02,   0.02) yaw    -0.6° | dyaw(PX4-Gz)   -0.6°  [heading_good=False]
+[odom_monitor-21] [INFO] [1796657969.110381250] [odom_monitor]: error xy 0.007 m | z +0.524 m | yaw  -0.09° | dist   0.0 m, deriva - | n=233: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657971.109878861] [odom_monitor]: error xy 0.008 m | z +0.553 m | yaw  -0.09° | dist   0.0 m, deriva - | n=253: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657972.221648642] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_filter-18] [INFO] [1796657972.304501033] [ground_filter]: 10.0 Hz | conservats 82.7 % (4761 de 5760 punts/núvol) | càlcul p50 1.3 ms, màx 2.0 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796657972.372396214] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796657972.403167955] [fdir_node]: NOMINAL | residu GPS-LiDAR: 100 mostres, RMS 0.035 m, màx 0.069 m (NIS màx 0.2; sospita > 5,99) | silenci GPS màx 38 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796657972.720559561] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.02,  -0.02) yaw    -0.4° | dyaw(PX4-Gz)   -0.4°  [heading_good=False]
+[lidar_stabilizer-19] [INFO] [1796657973.067870035] [lidar_stabilizer]: núvols 10.0 Hz (p50 1.0 ms, màx 1.3 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796657973.110377884] [odom_monitor]: error xy 0.009 m | z +0.532 m | yaw  -0.06° | dist   0.0 m, deriva - | n=273: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796657973.126679107] [ev_publisher]: porta TANCADA: ombra 10.0 Hz, res a PX4 en 10 s
+[odom_monitor-21] [INFO] [1796657975.109959511] [odom_monitor]: error xy 0.007 m | z +0.507 m | yaw  -0.05° | dist   0.0 m, deriva - | n=293: RMS xy 0.007 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657977.110377738] [odom_monitor]: error xy 0.004 m | z +0.485 m | yaw  -0.04° | dist   0.0 m, deriva - | n=313: RMS xy 0.006 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657977.221308370] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_truth-16] [INFO] [1796657977.720242938] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.05,  -0.01) yaw    -0.3° | dyaw(PX4-Gz)   -0.3°  [heading_good=False]
+[odom_monitor-21] [INFO] [1796657979.110298282] [odom_monitor]: error xy 0.001 m | z +0.478 m | yaw  -0.00° | dist   0.0 m, deriva - | n=333: RMS xy 0.006 m (màx 0.01), RMS yaw  0.08° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657981.110127143] [odom_monitor]: error xy 0.001 m | z +0.466 m | yaw  -0.00° | dist   0.0 m, deriva - | n=353: RMS xy 0.006 m (màx 0.01), RMS yaw  0.07° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657982.221570546] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_filter-18] [INFO] [1796657982.303969645] [ground_filter]: 10.0 Hz | conservats 82.7 % (4761 de 5760 punts/núvol) | càlcul p50 1.4 ms, màx 2.2 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796657982.372420898] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796657982.402883117] [fdir_node]: NOMINAL | residu GPS-LiDAR: 100 mostres, RMS 0.040 m, màx 0.069 m (NIS màx 0.1; sospita > 5,99) | silenci GPS màx 38 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796657982.720539503] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.02,   0.00) yaw    -0.1° | dyaw(PX4-Gz)   -0.1°  [heading_good=False]
+[lidar_stabilizer-19] [INFO] [1796657983.067761044] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.9 ms, màx 1.4 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796657983.110435313] [odom_monitor]: error xy 0.003 m | z +0.468 m | yaw   0.00° | dist   0.0 m, deriva - | n=373: RMS xy 0.006 m (màx 0.01), RMS yaw  0.07° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796657983.126484506] [ev_publisher]: porta TANCADA: ombra 10.0 Hz, res a PX4 en 10 s
+[odom_monitor-21] [INFO] [1796657985.110213410] [odom_monitor]: error xy 0.002 m | z +0.469 m | yaw   0.01° | dist   0.0 m, deriva - | n=393: RMS xy 0.006 m (màx 0.01), RMS yaw  0.07° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657987.109923844] [odom_monitor]: error xy 0.002 m | z +0.458 m | yaw   0.00° | dist   0.0 m, deriva - | n=413: RMS xy 0.006 m (màx 0.01), RMS yaw  0.07° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657987.221462227] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_truth-16] [INFO] [1796657987.720695243] [ground_truth]: ENU  Gazebo: ( -0.00,   0.00) yaw     0.0° | PX4: (  0.02,   0.01) yaw    -0.1° | dyaw(PX4-Gz)   -0.1°  [heading_good=False]
+[waypoint_flyer-26] [INFO] [1796657988.126972026] [waypoint_flyer]: Prenc el control des de ENU (0.02, 0.01, 0.35)
+[waypoint_flyer-26] [INFO] [1796657988.127818978] [waypoint_flyer]: ESPERA -> ESCALFAMENT
+[odom_monitor-21] [INFO] [1796657989.110087906] [odom_monitor]: error xy 0.006 m | z +0.440 m | yaw   0.03° | dist   0.0 m, deriva - | n=433: RMS xy 0.006 m (màx 0.01), RMS yaw  0.07° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796657989.127016612] [waypoint_flyer]: ESCALFAMENT -> ACTIVAR
+[waypoint_flyer-26] [INFO] [1796657989.176804304] [waypoint_flyer]: Demanant mode Offboard i armat...
+[waypoint_flyer-26] [INFO] [1796657989.227026087] [waypoint_flyer]: ACTIVAR -> ENLAIRAR
+[vigilant-25] [INFO] [1796657989.241667715] [vigilant]: PREPARAT -> VIGILANT
+[vigilant-25] [INFO] [1796657989.243351421] [vigilant]: error PX4-real 0.02 m (màx 0.02, RMS 0.02) | alçada màx 0.14 m | ev_pos/ev_yaw/gnss_pos (False, False, True) | FDIR NOMINAL
+[odom_monitor-21] [INFO] [1796657991.110205377] [odom_monitor]: error xy 0.005 m | z +0.449 m | yaw   0.02° | dist   0.0 m, deriva - | n=453: RMS xy 0.006 m (màx 0.01), RMS yaw  0.07° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657992.222196996] [nav_monitor]: real (-0.00, 0.00) v 0.00 m/s | més proper ara: apc_burnt_n a 6.04 m | a l'objectiu inf m || encara no ha volat (altitud < min_altitude)
+[ground_filter-18] [INFO] [1796657992.304795475] [ground_filter]: 10.0 Hz | conservats 82.7 % (4761 de 5760 punts/núvol) | càlcul p50 1.4 ms, màx 2.0 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796657992.372209314] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796657992.402714493] [fdir_node]: NOMINAL | residu GPS-LiDAR: 100 mostres, RMS 0.049 m, màx 0.084 m (NIS màx 0.2; sospita > 5,99) | silenci GPS màx 38 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796657992.721270900] [ground_truth]: ENU  Gazebo: (  0.02,  -0.00) yaw     0.2° | PX4: (  0.04,  -0.01) yaw     0.1° | dyaw(PX4-Gz)   -0.1°  [heading_good=False]
+[lidar_stabilizer-19] [INFO] [1796657993.067928578] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.9 ms, màx 1.4 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796657993.111538370] [odom_monitor]: error xy 0.034 m | z +0.464 m | yaw   0.17° | dist   0.3 m, deriva - | n=473: RMS xy 0.007 m (màx 0.05), RMS yaw  0.06° (màx  0.2°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796657993.126917800] [ev_publisher]: porta TANCADA: ombra 10.0 Hz, res a PX4 en 10 s
+[odom_monitor-21] [INFO] [1796657995.109594429] [odom_monitor]: error xy 0.034 m | z +0.456 m | yaw   0.01° | dist   1.1 m, deriva - | n=493: RMS xy 0.010 m (màx 0.06), RMS yaw  0.07° (màx  0.3°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796657997.110093255] [odom_monitor]: error xy 0.018 m | z +0.449 m | yaw  -0.49° | dist   1.4 m, deriva - | n=513: RMS xy 0.010 m (màx 0.06), RMS yaw  0.09° (màx  0.5°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796657997.221851148] [nav_monitor]: real (0.02, 0.01) v 0.01 m/s | més proper ara: apc_burnt_n a 6.03 m | a l'objectiu inf m || MÍNIM a superfície: 6.02 m (apc_burnt_n, dron a (0.02, 0.02, 1.20)), marge sobre el radi del dron +5.64 m [OK] | objectiu: mínim inf m | v màx 0.05 m/s | z [1.00, 1.33] m
+[ground_truth-16] [INFO] [1796657997.720770370] [ground_truth]: ENU  Gazebo: (  0.02,   0.01) yaw     0.6° | PX4: (  0.01,  -0.01) yaw    -0.3° | dyaw(PX4-Gz)   -0.9°  [heading_good=False]
+[waypoint_flyer-26] [INFO] [1796657998.077127198] [waypoint_flyer]: Tram 1/8 cap a ENU (2.00, 4.50)
+[waypoint_flyer-26] [INFO] [1796657998.078082892] [waypoint_flyer]: ENLAIRAR -> RUTA
+[odom_monitor-21] [INFO] [1796657999.110022166] [odom_monitor]: error xy 0.019 m | z +0.440 m | yaw  -0.75° | dist   1.6 m, deriva - | n=533: RMS xy 0.010 m (màx 0.06), RMS yaw  0.16° (màx  0.8°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796657999.291401415] [vigilant]: error PX4-real 0.04 m (màx 0.04, RMS 0.03) | alçada màx 0.16 m | ev_pos/ev_yaw/gnss_pos (False, False, True) | FDIR NOMINAL
+[odom_monitor-21] [INFO] [1796658001.110203805] [odom_monitor]: error xy 0.074 m | z +0.412 m | yaw  -0.94° | dist   2.8 m, deriva - | n=553: RMS xy 0.013 m (màx 0.07), RMS yaw  0.24° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658002.221571876] [nav_monitor]: real (0.85, 1.82) v 0.71 m/s | més proper ara: apc_burnt_n a 4.24 m | a l'objectiu inf m || MÍNIM a superfície: 4.24 m (apc_burnt_n, dron a (0.85, 1.82, 1.58)), marge sobre el radi del dron +3.86 m [OK] | objectiu: mínim inf m | v màx 0.72 m/s | z [1.00, 1.58] m
+[ground_filter-18] [INFO] [1796658002.304307335] [ground_filter]: 10.0 Hz | conservats 43.9 % (2531 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 2.0 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658002.372211376] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796658002.403464837] [fdir_node]: NOMINAL | residu GPS-LiDAR: 100 mostres, RMS 0.058 m, màx 0.112 m (NIS màx 0.8; sospita > 5,99) | silenci GPS màx 39 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796658002.719993625] [ground_truth]: ENU  Gazebo: (  1.00,   2.16) yaw     0.4° | PX4: (  1.02,   2.25) yaw    -0.2° | dyaw(PX4-Gz)   -0.6°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658003.067401314] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.6 ms, màx 1.1 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658003.109845822] [odom_monitor]: error xy 0.073 m | z +0.395 m | yaw  -0.28° | dist   4.2 m, deriva - | n=573: RMS xy 0.018 m (màx 0.11), RMS yaw  0.27° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658003.126012714] [ev_publisher]: porta TANCADA: ombra 10.0 Hz, res a PX4 en 10 s
+[odom_monitor-21] [INFO] [1796658005.110545509] [odom_monitor]: error xy 0.102 m | z +0.394 m | yaw  -0.65° | dist   5.7 m, deriva   1.8 m/100 m | n=593: RMS xy 0.022 m (màx 0.11), RMS yaw  0.29° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796658005.977807244] [waypoint_flyer]: Punt 1/8 assolit: ENU (1.92, 4.34, 2.01)
+[odom_monitor-21] [INFO] [1796658007.110356051] [odom_monitor]: error xy 0.061 m | z +0.413 m | yaw  -0.37° | dist   6.5 m, deriva   0.9 m/100 m | n=613: RMS xy 0.028 m (màx 0.12), RMS yaw  0.31° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658007.221893943] [nav_monitor]: real (2.01, 4.55) v 0.04 m/s | més proper ara: apc_burnt_n a 1.56 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.01, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.87 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658007.720633961] [ground_truth]: ENU  Gazebo: (  2.02,   4.56) yaw     0.4° | PX4: (  2.02,   4.52) yaw    -0.2° | dyaw(PX4-Gz)   -0.6°  [heading_good=True]
+[waypoint_flyer-26] [INFO] [1796658008.977066979] [waypoint_flyer]: Tram 2/8 cap a ENU (-4.00, 4.50)
+[odom_monitor-21] [INFO] [1796658009.110194761] [odom_monitor]: error xy 0.065 m | z +0.417 m | yaw  -0.57° | dist   6.6 m, deriva   1.0 m/100 m | n=633: RMS xy 0.030 m (màx 0.12), RMS yaw  0.31° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658009.292500132] [vigilant]: error PX4-real 0.01 m (màx 0.12, RMS 0.06) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (False, False, True) | FDIR NOMINAL
+[odom_monitor-21] [INFO] [1796658011.110160999] [odom_monitor]: error xy 0.057 m | z +0.431 m | yaw  -0.10° | dist   7.2 m, deriva   0.8 m/100 m | n=653: RMS xy 0.031 m (màx 0.12), RMS yaw  0.32° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658012.220809892] [nav_monitor]: real (0.67, 4.48) v 0.73 m/s | més proper ara: apc_burnt_n a 1.63 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.87 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658012.304322992] [ground_filter]: 10.0 Hz | conservats 42.3 % (2435 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 1.8 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658012.372211342] [ev_monitor]: [cs_ev_pos False, cs_ev_yaw False, cs_gnss_pos True] cap mesura avaluada en 10 s (sense EKF2 0) | gir del marc: no observable (< 1 m recorregut)
+[fdir_node-27] [INFO] [1796658012.402873182] [fdir_node]: NOMINAL | residu GPS-LiDAR: 100 mostres, RMS 0.080 m, màx 0.132 m (NIS màx 0.5; sospita > 5,99) | silenci GPS màx 38 ms (alarma >= 300) | mostres LiDAR sense GPS 0 | porta EV TANCADA
+[ground_truth-16] [INFO] [1796658012.720641983] [ground_truth]: ENU  Gazebo: (  0.23,   4.48) yaw     0.7° | PX4: (  0.13,   4.48) yaw    -0.0° | dyaw(PX4-Gz)   -0.7°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658013.067746268] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.7 ms, màx 1.0 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658013.110251486] [odom_monitor]: error xy 0.035 m | z +0.430 m | yaw  -0.40° | dist   8.7 m, deriva   0.4 m/100 m | n=673: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658013.126783489] [ev_publisher]: porta TANCADA: ombra 10.0 Hz, res a PX4 en 10 s
+[fdir_monitor-28] [WARN] [1796658013.286811928] [fdir_monitor]: ATAC al GPS: JAMMING (inici t = 70.92 s del jutge)
+[fdir_node-27] [WARN] [1796658013.422948370] [fdir_node]: NOMINAL -> SOSPITA | motiu - | residu cru 0.071 m (base 0.077 m), NIS 0.0, NIS mitjà 0.1, últim GPS fa 258 ms, flags (gnss_pos, ev_pos) (True, False)
+[fdir_node-27] [WARN] [1796658013.472905862] [fdir_node]: SOSPITA -> ALARMA_GPS | motiu R1_GAP | residu cru 0.071 m (base 0.077 m), NIS 0.0, NIS mitjà 0.1, últim GPS fa 308 ms, flags (gnss_pos, ev_pos) (True, False)
+[fdir_node-27] [WARN] [1796658013.477036635] [fdir_node]: ACK ACCEPTED de l'ordre 43006 als 5 ms de l'alarma (1 ordres enviades): l'EKF2 deixa el GPS; obro la porta EV en 30 ms
+[ev_publisher-23] [INFO] [1796658013.512143709] [ev_publisher]: porta EV OBERTA (canvi 1)
+[fdir_node-27] [WARN] [1796658013.512510040] [fdir_node]: porta EV OBERTA als 40 ms de l'alarma (35 ms després de l'ACK)
+[fdir_node-27] [WARN] [1796658013.513763264] [fdir_node]: ALARMA_GPS -> ISOLAT | motiu R1_GAP | residu cru 0.071 m (base 0.077 m), NIS 0.0, NIS mitjà 0.1, últim GPS fa 348 ms, flags (gnss_pos, ev_pos) (False, False)
+[fdir_node-27] [WARN] [1796658013.783584659] [fdir_node]: ISOLAT -> RECUPERAT_SENSE_GPS | motiu R1_GAP | residu cru 0.071 m (base 0.077 m), NIS 0.0, NIS mitjà 0.1, últim GPS fa 619 ms, flags (gnss_pos, ev_pos) (False, True)
+[odom_monitor-21] [INFO] [1796658015.110558541] [odom_monitor]: error xy 0.017 m | z +0.441 m | yaw  -0.15° | dist  10.2 m, deriva   0.2 m/100 m | n=693: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658017.110800374] [odom_monitor]: error xy 0.028 m | z +0.438 m | yaw  -0.31° | dist  11.7 m, deriva   0.2 m/100 m | n=713: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 0 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658017.220890120] [nav_monitor]: real (-3.09, 4.41) v 0.71 m/s | més proper ara: apc_burnt_n a 1.69 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.90 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658017.720468929] [ground_truth]: ENU  Gazebo: ( -3.47,   4.42) yaw     0.6° | PX4: ( -3.42,   4.45) yaw    -0.1° | dyaw(PX4-Gz)   -0.6°  [heading_good=True]
+[waypoint_flyer-26] [INFO] [1796658018.377767729] [waypoint_flyer]: Punt 2/8 assolit: ENU (-3.83, 4.47, 2.00)
+[odom_monitor-21] [INFO] [1796658019.110596013] [odom_monitor]: error xy 0.031 m | z +0.438 m | yaw  -0.40° | dist  12.7 m, deriva   0.2 m/100 m | n=733: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 1 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658019.292621253] [vigilant]: error PX4-real 0.10 m (màx 0.12, RMS 0.06) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658021.111180433] [odom_monitor]: error xy 0.001 m | z +0.440 m | yaw  -0.30° | dist  12.9 m, deriva   0.0 m/100 m | n=753: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 1 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796658021.427063616] [waypoint_flyer]: Tram 3/8 cap a ENU (-4.80, -4.50)
+[nav_monitor-22] [INFO] [1796658022.221137157] [nav_monitor]: real (-4.00, 4.42) v 0.06 m/s | més proper ara: apc_burnt_n a 1.81 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.90 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658022.304368366] [ground_filter]: 10.0 Hz | conservats 41.2 % (2371 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 2.0 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658022.373516730] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 89 mesures (8.9 Hz), interval màx 114 ms (enviament 116 ms), retard p50 6 / p95 8 ms | innovació N mitjana -0.001 σ 0.020 m, E +0.002 σ 0.034 m, |màx| 0.151 m; yaw RMS 0.15° màx 0.45° | ratio posició p95 0.009 màx 0.038 (>1: 0), yaw p95 0.000 (>1: 0) | gir del marc EV->EKF2 +0.0° (error 0.040 m -> 0.040 m un cop girat)
+[fdir_node-27] [INFO] [1796658022.402579554] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 8 mostres, RMS 0.083 m, màx 0.099 m (NIS màx 0.2; sospita > 5,99) | silenci GPS màx 37 ms (alarma >= 300) | mostres LiDAR sense GPS 86 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658022.720336663] [ground_truth]: ENU  Gazebo: ( -4.01,   4.29) yaw     0.5° | PX4: ( -3.98,   4.34) yaw    -0.1° | dyaw(PX4-Gz)   -0.6°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658023.067624358] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.6 ms, màx 1.0 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658023.109690994] [odom_monitor]: error xy 0.016 m | z +0.422 m | yaw  -0.55° | dist  13.2 m, deriva   0.1 m/100 m | n=773: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 2 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658023.126043167] [ev_publisher]: a PX4: 9.7 Hz | retard mostra->enviament p50 5 ms, p95 7 ms, màx 8 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 775, aproximats 0
+[odom_monitor-21] [INFO] [1796658025.110516090] [odom_monitor]: error xy 0.027 m | z +0.451 m | yaw  -0.20° | dist  14.8 m, deriva   0.2 m/100 m | n=793: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 2 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658027.110253301] [odom_monitor]: error xy 0.010 m | z +0.471 m | yaw  -0.25° | dist  16.1 m, deriva   0.1 m/100 m | n=813: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 2 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658027.221557981] [nav_monitor]: real (-4.33, 1.24) v 0.69 m/s | més proper ara: hesco_w a 2.59 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.94 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658027.720157854] [ground_truth]: ENU  Gazebo: ( -4.32,   0.82) yaw     0.5° | PX4: ( -4.32,   0.87) yaw    -0.1° | dyaw(PX4-Gz)   -0.6°  [heading_good=True]
+[odom_monitor-21] [INFO] [1796658029.109485718] [odom_monitor]: error xy 0.007 m | z +0.442 m | yaw  -0.32° | dist  17.5 m, deriva   0.0 m/100 m | n=833: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 4 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658029.341858969] [vigilant]: error PX4-real 0.05 m (màx 0.12, RMS 0.07) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658031.110566568] [odom_monitor]: error xy 0.032 m | z +0.484 m | yaw  -0.15° | dist  18.9 m, deriva   0.2 m/100 m | n=853: RMS xy 0.032 m (màx 0.12), RMS yaw  0.33° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 4 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658032.221323620] [nav_monitor]: real (-4.61, -2.27) v 0.70 m/s | més proper ara: hesco_w a 2.25 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.94 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658032.304373518] [ground_filter]: 10.0 Hz | conservats 37.3 % (2147 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 1.7 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658032.373040410] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 110 ms (enviament 109 ms), retard p50 6 / p95 8 ms | innovació N mitjana +0.000 σ 0.021 m, E +0.002 σ 0.021 m, |màx| 0.060 m; yaw RMS 0.19° màx 0.48° | ratio posició p95 0.007 màx 0.012 (>1: 0), yaw p95 0.001 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.035 m -> 0.035 m un cop girat)
+[fdir_node-27] [INFO] [1796658032.403053557] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 101 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658032.720256632] [ground_truth]: ENU  Gazebo: ( -4.64,  -2.68) yaw     0.5° | PX4: ( -4.63,  -2.63) yaw    -0.1° | dyaw(PX4-Gz)   -0.5°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658033.067311854] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.6 ms, màx 0.9 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658033.111299916] [odom_monitor]: error xy 0.057 m | z +0.484 m | yaw  -0.08° | dist  20.3 m, deriva   0.3 m/100 m | n=873: RMS xy 0.032 m (màx 0.12), RMS yaw  0.32° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  10.3) | 10.0 Hz | omesos: 0 velles, 6 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658033.126264995] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 5 ms, p95 7 ms, màx 7 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 875, aproximats 0
+[odom_monitor-21] [INFO] [1796658035.111047219] [odom_monitor]: error xy 0.010 m | z +0.507 m | yaw   0.06° | dist  21.7 m, deriva   0.0 m/100 m | n=893: RMS xy 0.032 m (màx 0.12), RMS yaw  0.32° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 7 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796658035.177476563] [waypoint_flyer]: Punt 3/8 assolit: ENU (-4.78, -4.31, 2.01)
+[odom_monitor-21] [INFO] [1796658037.110779449] [odom_monitor]: error xy 0.018 m | z +0.491 m | yaw  -0.27° | dist  22.0 m, deriva   0.1 m/100 m | n=913: RMS xy 0.032 m (màx 0.12), RMS yaw  0.32° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 9 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658037.221766557] [nav_monitor]: real (-4.79, -4.56) v 0.09 m/s | més proper ara: hesco_w a 2.27 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.94 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658037.720377468] [ground_truth]: ENU  Gazebo: ( -4.76,  -4.52) yaw     0.4° | PX4: ( -4.80,  -4.48) yaw    -0.1° | dyaw(PX4-Gz)   -0.4°  [heading_good=True]
+[waypoint_flyer-26] [INFO] [1796658038.227173995] [waypoint_flyer]: Tram 4/8 cap a ENU (2.50, -5.50)
+[odom_monitor-21] [INFO] [1796658039.110317587] [odom_monitor]: error xy 0.043 m | z +0.468 m | yaw  -0.39° | dist  22.2 m, deriva   0.2 m/100 m | n=933: RMS xy 0.032 m (màx 0.12), RMS yaw  0.32° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 10 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658039.343004298] [vigilant]: error PX4-real 0.01 m (màx 0.12, RMS 0.06) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658041.110863616] [odom_monitor]: error xy 0.017 m | z +0.455 m | yaw  -0.63° | dist  23.3 m, deriva   0.1 m/100 m | n=953: RMS xy 0.032 m (màx 0.12), RMS yaw  0.32° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 14 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658042.221515381] [nav_monitor]: real (-2.70, -4.85) v 0.81 m/s | més proper ara: sandbags_s a 3.93 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.94 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658042.304503529] [ground_filter]: 10.0 Hz | conservats 35.8 % (2062 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 1.9 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658042.373442221] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 107 ms (enviament 106 ms), retard p50 6 / p95 8 ms | innovació N mitjana -0.001 σ 0.022 m, E -0.004 σ 0.025 m, |màx| 0.059 m; yaw RMS 0.29° màx 0.55° | ratio posició p95 0.008 màx 0.012 (>1: 0), yaw p95 0.001 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.035 m -> 0.034 m un cop girat)
+[fdir_node-27] [INFO] [1796658042.403084547] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 100 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658042.720663272] [ground_truth]: ENU  Gazebo: ( -2.31,  -4.91) yaw     0.5° | PX4: ( -2.41,  -4.89) yaw    -0.1° | dyaw(PX4-Gz)   -0.6°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658043.067833192] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.6 ms, màx 0.9 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658043.111056802] [odom_monitor]: error xy 0.086 m | z +0.457 m | yaw  -1.03° | dist  24.9 m, deriva   0.3 m/100 m | n=973: RMS xy 0.033 m (màx 0.12), RMS yaw  0.34° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 15 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658043.126497541] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 5 ms, p95 6 ms, màx 8 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 975, aproximats 0
+[odom_monitor-21] [INFO] [1796658045.110688654] [odom_monitor]: error xy 0.091 m | z +0.444 m | yaw  -1.17° | dist  26.4 m, deriva   0.3 m/100 m | n=993: RMS xy 0.036 m (màx 0.14), RMS yaw  0.37° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 18 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658047.110083723] [odom_monitor]: error xy 0.109 m | z +0.449 m | yaw  -0.98° | dist  27.7 m, deriva   0.4 m/100 m | n=1013: RMS xy 0.039 m (màx 0.14), RMS yaw  0.39° (màx  1.2°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 22 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658047.221405682] [nav_monitor]: real (0.76, -5.21) v 0.61 m/s | més proper ara: sandbags_s a 3.50 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.94 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658047.720292341] [ground_truth]: ENU  Gazebo: (  1.08,  -5.27) yaw     0.8° | PX4: (  0.97,  -5.28) yaw    -0.1° | dyaw(PX4-Gz)   -0.9°  [heading_good=True]
+[odom_monitor-21] [INFO] [1796658049.110423643] [odom_monitor]: error xy 0.145 m | z +0.454 m | yaw  -1.27° | dist  29.1 m, deriva   0.5 m/100 m | n=1033: RMS xy 0.043 m (màx 0.16), RMS yaw  0.42° (màx  1.3°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  13.4) | 10.0 Hz | omesos: 0 velles, 25 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658049.391933670] [vigilant]: error PX4-real 0.15 m (màx 0.16, RMS 0.07) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[waypoint_flyer-26] [INFO] [1796658049.577579089] [waypoint_flyer]: Punt 4/8 assolit: ENU (2.31, -5.49, 2.00)
+[odom_monitor-21] [INFO] [1796658051.109740418] [odom_monitor]: error xy 0.126 m | z +0.447 m | yaw  -0.66° | dist  29.8 m, deriva   0.4 m/100 m | n=1053: RMS xy 0.045 m (màx 0.16), RMS yaw  0.42° (màx  1.3°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  14.8) | 10.0 Hz | omesos: 0 velles, 28 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658052.221504311] [nav_monitor]: real (2.42, -5.47) v 0.09 m/s | més proper ara: twall_loose_s a 2.04 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 0.94 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658052.304390728] [ground_filter]: 10.0 Hz | conservats 38.9 % (2240 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 1.7 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658052.373653141] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 106 ms (enviament 107 ms), retard p50 6 / p95 8 ms | innovació N mitjana +0.002 σ 0.024 m, E +0.002 σ 0.036 m, |màx| 0.121 m; yaw RMS 0.50° màx 0.79° | ratio posició p95 0.015 màx 0.050 (>1: 0), yaw p95 0.003 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.037 m -> 0.037 m un cop girat)
+[fdir_node-27] [INFO] [1796658052.402750535] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 99 | porta EV OBERTA
+[waypoint_flyer-26] [INFO] [1796658052.577076767] [waypoint_flyer]: Tram 5/8 cap a ENU (5.50, -1.50)
+[ground_truth-16] [INFO] [1796658052.720344678] [ground_truth]: ENU  Gazebo: (  2.41,  -5.46) yaw     0.9° | PX4: (  2.41,  -5.49) yaw    -0.1° | dyaw(PX4-Gz)   -1.0°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658053.067892578] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.6 ms, màx 0.9 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658053.110931307] [odom_monitor]: error xy 0.075 m | z +0.453 m | yaw  -0.49° | dist  30.0 m, deriva   0.3 m/100 m | n=1073: RMS xy 0.046 m (màx 0.16), RMS yaw  0.43° (màx  1.3°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  14.8) | 10.0 Hz | omesos: 0 velles, 31 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658053.126076186] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 6 ms, p95 7 ms, màx 10 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 1075, aproximats 0
+[odom_monitor-21] [INFO] [1796658055.111692363] [odom_monitor]: error xy 0.126 m | z +0.435 m | yaw  -1.24° | dist  31.0 m, deriva   0.4 m/100 m | n=1093: RMS xy 0.047 m (màx 0.16), RMS yaw  0.44° (màx  1.3°), màx |dz| 0.59 m | latència KISS mitja   5.3 ms (màx  16.3) | 10.0 Hz | omesos: 0 velles, 33 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658057.111129562] [odom_monitor]: error xy 0.147 m | z +0.454 m | yaw  -0.93° | dist  32.8 m, deriva   0.4 m/100 m | n=1113: RMS xy 0.051 m (màx 0.20), RMS yaw  0.46° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  17.6) | 10.0 Hz | omesos: 0 velles, 34 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658057.221358157] [nav_monitor]: real (4.20, -3.23) v 0.71 m/s | més proper ara: building_frame_e a 2.62 m | a l'objectiu inf m || MÍNIM a superfície: 1.56 m (apc_burnt_n, dron a (2.02, 4.56, 1.59)), marge sobre el radi del dron +1.18 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658057.720426414] [ground_truth]: ENU  Gazebo: (  4.39,  -2.95) yaw     1.1° | PX4: (  4.29,  -3.11) yaw    -0.1° | dyaw(PX4-Gz)   -1.1°  [heading_good=True]
+[odom_monitor-21] [INFO] [1796658059.110596189] [odom_monitor]: error xy 0.098 m | z +0.462 m | yaw  -1.03° | dist  34.0 m, deriva   0.3 m/100 m | n=1133: RMS xy 0.054 m (màx 0.20), RMS yaw  0.48° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  17.6) | 10.0 Hz | omesos: 0 velles, 37 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658059.392814738] [vigilant]: error PX4-real 0.08 m (màx 0.23, RMS 0.08) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[waypoint_flyer-26] [INFO] [1796658060.677440133] [waypoint_flyer]: Punt 5/8 assolit: ENU (5.39, -1.65, 1.99)
+[odom_monitor-21] [INFO] [1796658061.111026018] [odom_monitor]: error xy 0.113 m | z +0.462 m | yaw  -0.63° | dist  35.1 m, deriva   0.3 m/100 m | n=1153: RMS xy 0.056 m (màx 0.20), RMS yaw  0.48° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  17.6) | 10.0 Hz | omesos: 0 velles, 41 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658062.222184744] [nav_monitor]: real (5.49, -1.43) v 0.08 m/s | més proper ara: building_frame_e a 1.41 m | a l'objectiu inf m || MÍNIM a superfície: 1.41 m (building_frame_e, dron a (5.49, -1.43, 1.53)), marge sobre el radi del dron +1.03 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658062.304787930] [ground_filter]: 10.0 Hz | conservats 43.4 % (2502 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 1.7 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658062.374808275] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 107 ms (enviament 107 ms), retard p50 6 / p95 8 ms | innovació N mitjana -0.003 σ 0.032 m, E -0.000 σ 0.036 m, |màx| 0.093 m; yaw RMS 0.26° màx 0.61° | ratio posició p95 0.015 màx 0.029 (>1: 0), yaw p95 0.001 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.040 m -> 0.040 m un cop girat)
+[fdir_node-27] [INFO] [1796658062.403371997] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 100 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658062.719619104] [ground_truth]: ENU  Gazebo: (  5.49,  -1.46) yaw     1.1° | PX4: (  5.48,  -1.54) yaw    -0.1° | dyaw(PX4-Gz)   -1.2°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658063.067860225] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.7 ms, màx 0.9 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658063.111603256] [odom_monitor]: error xy 0.145 m | z +0.475 m | yaw  -1.03° | dist  35.2 m, deriva   0.4 m/100 m | n=1173: RMS xy 0.058 m (màx 0.20), RMS yaw  0.49° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  17.6) | 10.0 Hz | omesos: 0 velles, 45 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658063.126426973] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 6 ms, p95 7 ms, màx 11 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 1175, aproximats 0
+[waypoint_flyer-26] [INFO] [1796658063.677208765] [waypoint_flyer]: Tram 6/8 cap a ENU (8.20, -1.50)
+[odom_monitor-21] [INFO] [1796658065.110766266] [odom_monitor]: error xy 0.144 m | z +0.500 m | yaw  -0.89° | dist  35.5 m, deriva   0.4 m/100 m | n=1193: RMS xy 0.059 m (màx 0.20), RMS yaw  0.50° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 48 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658067.109812455] [odom_monitor]: error xy 0.095 m | z +0.485 m | yaw  -0.43° | dist  37.0 m, deriva   0.3 m/100 m | n=1213: RMS xy 0.062 m (màx 0.20), RMS yaw  0.51° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 51 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658067.222055506] [nav_monitor]: real (7.25, -1.35) v 0.82 m/s | més proper ara: building_frame_e a 1.27 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658067.720696859] [ground_truth]: ENU  Gazebo: (  7.65,  -1.34) yaw     1.1° | PX4: (  7.62,  -1.43) yaw    -0.1° | dyaw(PX4-Gz)   -1.2°  [heading_good=True]
+[waypoint_flyer-26] [INFO] [1796658068.277844980] [waypoint_flyer]: Punt 6/8 assolit: ENU (8.01, -1.45, 1.99)
+[odom_monitor-21] [INFO] [1796658069.110780997] [odom_monitor]: error xy 0.098 m | z +0.469 m | yaw  -0.48° | dist  38.2 m, deriva   0.3 m/100 m | n=1233: RMS xy 0.063 m (màx 0.20), RMS yaw  0.51° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 54 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658069.441828102] [vigilant]: error PX4-real 0.10 m (màx 0.23, RMS 0.09) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658071.110651465] [odom_monitor]: error xy 0.089 m | z +0.478 m | yaw  -0.50° | dist  38.4 m, deriva   0.2 m/100 m | n=1253: RMS xy 0.063 m (màx 0.20), RMS yaw  0.51° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 58 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796658071.327103510] [waypoint_flyer]: Tram 7/8 cap a ENU (5.50, -1.50)
+[nav_monitor-22] [INFO] [1796658072.222672418] [nav_monitor]: real (8.09, -1.46) v 0.14 m/s | més proper ara: building_frame_e a 1.66 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658072.304586191] [ground_filter]: 10.0 Hz | conservats 54.7 % (3153 de 5760 punts/núvol) | càlcul p50 1.3 ms, màx 2.0 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658072.372581720] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 107 ms (enviament 107 ms), retard p50 6 / p95 8 ms | innovació N mitjana -0.002 σ 0.053 m, E -0.000 σ 0.022 m, |màx| 0.133 m; yaw RMS 0.40° màx 0.82° | ratio posició p95 0.032 màx 0.060 (>1: 0), yaw p95 0.002 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.043 m -> 0.043 m un cop girat)
+[fdir_node-27] [INFO] [1796658072.403348818] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 101 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658072.719630694] [ground_truth]: ENU  Gazebo: (  7.95,  -1.42) yaw     0.9° | PX4: (  7.94,  -1.54) yaw    -0.1° | dyaw(PX4-Gz)   -1.0°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658073.067796913] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.8 ms, màx 1.3 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658073.110243369] [odom_monitor]: error xy 0.086 m | z +0.460 m | yaw  -0.35° | dist  38.9 m, deriva   0.2 m/100 m | n=1273: RMS xy 0.064 m (màx 0.20), RMS yaw  0.51° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 61 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658073.126133910] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 5 ms, p95 7 ms, màx 8 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 1275, aproximats 0
+[odom_monitor-21] [INFO] [1796658075.111078006] [odom_monitor]: error xy 0.046 m | z +0.485 m | yaw   0.09° | dist  40.3 m, deriva   0.1 m/100 m | n=1293: RMS xy 0.065 m (màx 0.20), RMS yaw  0.50° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 64 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796658076.027656109] [waypoint_flyer]: Punt 7/8 assolit: ENU (5.68, -1.45, 2.00)
+[odom_monitor-21] [INFO] [1796658077.111060548] [odom_monitor]: error xy 0.041 m | z +0.494 m | yaw   0.23° | dist  41.3 m, deriva   0.1 m/100 m | n=1313: RMS xy 0.065 m (màx 0.20), RMS yaw  0.50° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 68 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658077.221062901] [nav_monitor]: real (5.30, -1.51) v 0.03 m/s | més proper ara: building_frame_e a 1.48 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658077.720570574] [ground_truth]: ENU  Gazebo: (  5.35,  -1.53) yaw     0.7° | PX4: (  5.39,  -1.51) yaw    -0.1° | dyaw(PX4-Gz)   -0.8°  [heading_good=True]
+[waypoint_flyer-26] [INFO] [1796658079.027066528] [waypoint_flyer]: Tram 8/8 cap a ENU (0.00, 0.00)
+[odom_monitor-21] [INFO] [1796658079.111604920] [odom_monitor]: error xy 0.090 m | z +0.461 m | yaw  -0.13° | dist  41.6 m, deriva   0.2 m/100 m | n=1333: RMS xy 0.065 m (màx 0.20), RMS yaw  0.50° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 70 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658079.493290115] [vigilant]: error PX4-real 0.11 m (màx 0.23, RMS 0.09) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658081.110949446] [odom_monitor]: error xy 0.068 m | z +0.469 m | yaw  -0.39° | dist  42.3 m, deriva   0.2 m/100 m | n=1353: RMS xy 0.065 m (màx 0.20), RMS yaw  0.50° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 74 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658082.221018828] [nav_monitor]: real (4.18, -1.05) v 0.89 m/s | més proper ara: building_frame_e a 2.46 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658082.304390695] [ground_filter]: 10.0 Hz | conservats 48.6 % (2801 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 3.1 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658082.374782321] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 107 ms (enviament 108 ms), retard p50 6 / p95 8 ms | innovació N mitjana +0.008 σ 0.034 m, E +0.006 σ 0.034 m, |màx| 0.096 m; yaw RMS 0.48° màx 0.91° | ratio posició p95 0.017 màx 0.031 (>1: 0), yaw p95 0.003 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.044 m -> 0.044 m un cop girat)
+[fdir_node-27] [INFO] [1796658082.402930311] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 100 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658082.720186719] [ground_truth]: ENU  Gazebo: (  3.67,  -1.02) yaw     0.6° | PX4: (  3.73,  -0.98) yaw    -0.1° | dyaw(PX4-Gz)   -0.7°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658083.067358942] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.7 ms, màx 1.2 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658083.109895059] [odom_monitor]: error xy 0.021 m | z +0.475 m | yaw   0.03° | dist  44.0 m, deriva   0.0 m/100 m | n=1373: RMS xy 0.065 m (màx 0.20), RMS yaw  0.49° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 78 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658083.125948831] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 5 ms, p95 7 ms, màx 13 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 1375, aproximats 0
+[odom_monitor-21] [INFO] [1796658085.111047557] [odom_monitor]: error xy 0.027 m | z +0.509 m | yaw   0.27° | dist  45.4 m, deriva   0.1 m/100 m | n=1393: RMS xy 0.064 m (màx 0.20), RMS yaw  0.49° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 80 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658087.111022520] [odom_monitor]: error xy 0.031 m | z +0.482 m | yaw   0.28° | dist  46.7 m, deriva   0.1 m/100 m | n=1413: RMS xy 0.064 m (màx 0.20), RMS yaw  0.49° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 82 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658087.221632104] [nav_monitor]: real (0.70, -0.21) v 0.75 m/s | més proper ara: building_frame_e a 5.76 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658087.719841131] [ground_truth]: ENU  Gazebo: (  0.36,  -0.13) yaw     0.4° | PX4: (  0.37,  -0.11) yaw    -0.1° | dyaw(PX4-Gz)   -0.5°  [heading_good=True]
+[waypoint_flyer-26] [INFO] [1796658088.077581258] [waypoint_flyer]: Punt 8/8 assolit: ENU (0.18, -0.04, 1.99)
+[odom_monitor-21] [INFO] [1796658089.112614926] [odom_monitor]: error xy 0.016 m | z +0.475 m | yaw   0.02° | dist  47.6 m, deriva   0.0 m/100 m | n=1433: RMS xy 0.064 m (màx 0.20), RMS yaw  0.48° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  18.1) | 10.0 Hz | omesos: 0 velles, 86 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658089.541258529] [vigilant]: error PX4-real 0.05 m (màx 0.23, RMS 0.08) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658091.109588485] [odom_monitor]: error xy 0.021 m | z +0.486 m | yaw  -0.05° | dist  47.7 m, deriva   0.0 m/100 m | n=1453: RMS xy 0.063 m (màx 0.20), RMS yaw  0.48° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 89 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658092.221484497] [nav_monitor]: real (0.06, -0.05) v 0.01 m/s | més proper ara: apc_burnt_n a 6.10 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_filter-18] [INFO] [1796658092.304320013] [ground_filter]: 10.0 Hz | conservats 35.7 % (2058 de 5760 punts/núvol) | càlcul p50 1.2 ms, màx 1.7 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658092.374680298] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 108 ms (enviament 109 ms), retard p50 6 / p95 8 ms | innovació N mitjana -0.004 σ 0.025 m, E -0.005 σ 0.020 m, |màx| 0.072 m; yaw RMS 0.33° màx 0.73° | ratio posició p95 0.011 màx 0.017 (>1: 0), yaw p95 0.002 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.043 m -> 0.043 m un cop girat)
+[fdir_node-27] [INFO] [1796658092.403304410] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 100 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658092.720928637] [ground_truth]: ENU  Gazebo: (  0.06,  -0.05) yaw     0.3° | PX4: (  0.03,  -0.01) yaw    -0.1° | dyaw(PX4-Gz)   -0.3°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658093.067737428] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.6 ms, màx 0.9 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658093.111474298] [odom_monitor]: error xy 0.042 m | z +0.484 m | yaw  -0.03° | dist  47.8 m, deriva   0.1 m/100 m | n=1473: RMS xy 0.063 m (màx 0.20), RMS yaw  0.48° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 91 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658093.126464386] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 5 ms, p95 7 ms, màx 9 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 1475, aproximats 0
+[odom_monitor-21] [INFO] [1796658095.110891212] [odom_monitor]: error xy 0.025 m | z +0.469 m | yaw   0.09° | dist  47.8 m, deriva   0.1 m/100 m | n=1493: RMS xy 0.063 m (màx 0.20), RMS yaw  0.47° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 95 sense núvol | z de PX4 (sense: 0)
+[waypoint_flyer-26] [INFO] [1796658096.126795335] [waypoint_flyer]: RUTA -> ATERRAR
+[waypoint_flyer-26] [INFO] [1796658096.176844975] [waypoint_flyer]: Demanant aterratge (LAND) a PX4...
+[waypoint_flyer-26] [INFO] [1796658096.376562914] [waypoint_flyer]: ATERRAR -> ATERRANT
+[odom_monitor-21] [INFO] [1796658097.110717385] [odom_monitor]: error xy 0.024 m | z +0.479 m | yaw  -0.06° | dist  48.2 m, deriva   0.1 m/100 m | n=1513: RMS xy 0.062 m (màx 0.20), RMS yaw  0.47° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.4 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 98 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658097.221014798] [nav_monitor]: real (-0.02, -0.04) v 0.02 m/s | més proper ara: apc_burnt_n a 6.08 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658097.720709787] [ground_truth]: ENU  Gazebo: ( -0.03,  -0.05) yaw     0.2° | PX4: (  0.00,   0.01) yaw    -0.1° | dyaw(PX4-Gz)   -0.3°  [heading_good=True]
+[odom_monitor-21] [INFO] [1796658099.111013617] [odom_monitor]: error xy 0.024 m | z +0.468 m | yaw  -0.05° | dist  49.5 m, deriva   0.0 m/100 m | n=1533: RMS xy 0.062 m (màx 0.20), RMS yaw  0.47° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 101 sense núvol | z de PX4 (sense: 0)
+[vigilant-25] [INFO] [1796658099.541728716] [vigilant]: error PX4-real 0.07 m (màx 0.23, RMS 0.08) | alçada màx 0.19 m | ev_pos/ev_yaw/gnss_pos (True, True, False) | FDIR RECUPERAT_SENSE_GPS
+[odom_monitor-21] [INFO] [1796658101.112020401] [odom_monitor]: error xy 0.015 m | z +0.460 m | yaw   0.10° | dist  49.5 m, deriva   0.0 m/100 m | n=1553: RMS xy 0.062 m (màx 0.20), RMS yaw  0.46° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 104 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658102.221661380] [nav_monitor]: real (-0.04, -0.09) v 0.00 m/s | més proper ara: apc_burnt_n a 6.13 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[waypoint_flyer-26] [INFO] [1796658102.226892317] [waypoint_flyer]: Aterrat i desarmat a ENU (-0.02, -0.05, 0.36)
+[waypoint_flyer-26] [INFO] [1796658102.227818280] [waypoint_flyer]: ATERRANT -> ATERRAT
+[vigilant-25] [INFO] [1796658102.240925892] [vigilant]: VIGILANT -> PREPARAT
+[ground_filter-18] [INFO] [1796658102.304544545] [ground_filter]: 10.0 Hz | conservats 55.0 % (3169 de 5760 punts/núvol) | càlcul p50 1.3 ms, màx 2.1 ms | repetits descartats 0
+[ev_monitor-24] [INFO] [1796658102.375883874] [ev_monitor]: [cs_ev_pos True, cs_ev_yaw True, cs_gnss_pos False] 100 mesures (10.0 Hz), interval màx 107 ms (enviament 109 ms), retard p50 6 / p95 9 ms | innovació N mitjana -0.000 σ 0.012 m, E -0.000 σ 0.012 m, |màx| 0.037 m; yaw RMS 0.07° màx 0.17° | ratio posició p95 0.003 màx 0.005 (>1: 0), yaw p95 0.000 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.041 m -> 0.041 m un cop girat)
+[fdir_node-27] [INFO] [1796658102.403815003] [fdir_node]: RECUPERAT_SENSE_GPS | residu GPS-LiDAR: 0 mostres, RMS nan m, màx 0.000 m (NIS màx 0.0; sospita > 5,99) | silenci GPS màx 0 ms (alarma >= 300) | mostres LiDAR sense GPS 100 | porta EV OBERTA
+[ground_truth-16] [INFO] [1796658102.720350986] [ground_truth]: ENU  Gazebo: ( -0.04,  -0.09) yaw    -1.7° | PX4: ( -0.02,  -0.05) yaw    -1.9° | dyaw(PX4-Gz)   -0.2°  [heading_good=True]
+[lidar_stabilizer-19] [INFO] [1796658103.067467146] [lidar_stabilizer]: núvols 10.0 Hz (p50 0.7 ms, màx 1.3 ms) | odometria 10.0 Hz, sense parella 0
+[odom_monitor-21] [INFO] [1796658103.112308909] [odom_monitor]: error xy 0.012 m | z +0.465 m | yaw   0.10° | dist  49.5 m, deriva   0.0 m/100 m | n=1573: RMS xy 0.061 m (màx 0.20), RMS yaw  0.46° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx  21.0) | 10.0 Hz | omesos: 0 velles, 106 sense núvol | z de PX4 (sense: 0)
+[ev_publisher-23] [INFO] [1796658103.126647365] [ev_publisher]: a PX4: 10.0 Hz | retard mostra->enviament p50 6 ms, p95 8 ms, màx 13 ms | descartats: vells 0, sense hora 0 | rellotge: encerts 1575, aproximats 0
+[fdir_monitor-28] [INFO] [1796658104.205579796] [fdir_monitor]: VEREDICTE FDIR (tram armat de 113.0 s; estats del FDIR: ARRENCANT > NOMINAL > SOSPITA > ALARMA_GPS > ISOLAT > RECUPERAT_SENSE_GPS)
+[fdir_monitor-28] [INFO] [1796658104.208058944] [fdir_monitor]: VEREDICTE FDIR atac: JAMMING (desplaçament final del GPS (0.0, 0.0) m; GPS-realitat màx 10.37 m) | detecció: SOSPITA +206 ms, ALARMA_GPS +256 ms (motiu R1_GAP)
+[fdir_monitor-28] [INFO] [1796658104.210596422] [fdir_monitor]: VEREDICTE FDIR aïllament (des de l'alarma): porta EV +38 ms, cs_gnss_pos False +6 ms, cs_ev_pos True +309 ms (flags a 5 Hz: fins a +200 ms de més) | atac -> EKF2 en visió: +565 ms
+[fdir_monitor-28] [INFO] [1796658104.212859499] [fdir_monitor]: VEREDICTE FDIR error PX4-realitat: màx 0.227 m, RMS 0.081 m (2260 mostres) | abans de l'atac màx 0.122 m | des de l'atac màx 0.227 m | de 3 a 8 s després de la commutació: mitjana 0.084 m, màx 0.104 m (100 mostres)
+[fdir_monitor-28] [INFO] [1796658104.214881096] [fdir_monitor]: VEREDICTE FDIR xy_valid False: 0 de 2260 mostres | failsafe: 0 mostres | nav_state vistos [14, 18] | cs_gnss_pos True abans de l'atac: 100.0 % | falsos positius abans de l'atac: SOSPITA 0, ALARMA_GPS 0 | interval màx d'arribada (FDIR vigilant, abans de l'atac): GPS 39 ms, LiDAR ombra 108 ms
+[odom_monitor-21] [INFO] [1796658105.110998622] [odom_monitor]: error xy 0.009 m | z +0.470 m | yaw   0.11° | dist  49.5 m, deriva   0.0 m/100 m | n=1593: RMS xy 0.061 m (màx 0.20), RMS yaw  0.46° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx  22.7) | 10.0 Hz | omesos: 0 velles, 109 sense núvol | z de PX4 (sense: 0)
+[odom_monitor-21] [INFO] [1796658107.111445877] [odom_monitor]: error xy 0.011 m | z +0.481 m | yaw   0.11° | dist  49.5 m, deriva   0.0 m/100 m | n=1613: RMS xy 0.060 m (màx 0.20), RMS yaw  0.46° (màx  1.4°), màx |dz| 0.59 m | latència KISS mitja   5.5 ms (màx  22.7) | 10.0 Hz | omesos: 0 velles, 112 sense núvol | z de PX4 (sense: 0)
+[nav_monitor-22] [INFO] [1796658107.220864517] [nav_monitor]: real (-0.04, -0.09) v 0.00 m/s | més proper ara: apc_burnt_n a 6.13 m | a l'objectiu inf m || MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[ground_truth-16] [INFO] [1796658107.720660985] [ground_truth]: ENU  Gazebo: ( -0.04,  -0.09) yaw    -1.7° | PX4: ( -0.02,  -0.05) yaw    -1.8° | dyaw(PX4-Gz)   -0.1°  [heading_good=True]
+[fdir_node-27] FDIR: transicions: 71.04 s NOMINAL->SOSPITA (sospita); 71.09 s SOSPITA->ALARMA_GPS (R1_GAP); 71.13 s ALARMA_GPS->ISOLAT (aillament confirmat); 71.40 s ISOLAT->RECUPERAT_SENSE_GPS (EKF2 en visio)
+[vigilant-25] Vigilant: estat final PREPARAT; error PX4-real amb el dron armat: màx 0.226 m, RMS 0.081 m (2260 mostres); alçada màx 0.193 m, RMS 0.131 m (2260 mostres)
+[fdir_monitor-28] VEREDICTE FDIR (tram armat de 113.0 s; estats del FDIR: ARRENCANT > NOMINAL > SOSPITA > ALARMA_GPS > ISOLAT > RECUPERAT_SENSE_GPS)
+[fdir_monitor-28] VEREDICTE FDIR atac: JAMMING (desplaçament final del GPS (0.0, 0.0) m; GPS-realitat màx 10.37 m) | detecció: SOSPITA +206 ms, ALARMA_GPS +256 ms (motiu R1_GAP)
+[fdir_monitor-28] VEREDICTE FDIR aïllament (des de l'alarma): porta EV +38 ms, cs_gnss_pos False +6 ms, cs_ev_pos True +309 ms (flags a 5 Hz: fins a +200 ms de més) | atac -> EKF2 en visió: +565 ms
+[fdir_monitor-28] VEREDICTE FDIR error PX4-realitat: màx 0.227 m, RMS 0.081 m (2260 mostres) | abans de l'atac màx 0.122 m | des de l'atac màx 0.227 m | de 3 a 8 s després de la commutació: mitjana 0.084 m, màx 0.104 m (100 mostres)
+[fdir_monitor-28] VEREDICTE FDIR xy_valid False: 0 de 2260 mostres | failsafe: 0 mostres | nav_state vistos [14, 18] | cs_gnss_pos True abans de l'atac: 100.0 % | falsos positius abans de l'atac: SOSPITA 0, ALARMA_GPS 0 | interval màx d'arribada (FDIR vigilant, abans de l'atac): GPS 39 ms, LiDAR ombra 108 ms
+[kiss_icp_node-20] [INFO] [1796658108.925008185] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-17] [INFO] [1796658108.925015255] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[nav_monitor-22] [INFO] [1796658108.925650686] [nav_monitor]: RESUM: MÍNIM a superfície: 1.20 m (building_frame_e, dron a (6.22, -1.37, 1.50)), marge sobre el radi del dron +0.82 m [OK] | objectiu: mínim inf m | v màx 1.04 m/s | z [1.00, 1.61] m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.926858680] [nav_monitor]:   apc_burnt_n: distància mínima a la superfície 1.56 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[odom_monitor-21] [INFO] [1796658108.927845664] [odom_monitor]: RESUM FINAL: dist 49.51 m | n=1631: RMS xy 0.060 m (màx 0.20), RMS yaw  0.45° (màx  1.4°), màx |dz| 0.59 m | latència mitja 5.5 ms
+[odom_monitor-21] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.930023201] [nav_monitor]:   building_frame_e: distància mínima a la superfície 1.20 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.930943733] [nav_monitor]:   hesco_w: distància mínima a la superfície 2.12 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.931583715] [nav_monitor]:   twall_loose_se: distància mínima a la superfície 4.11 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[ev_monitor-24] RESUM TOTAL: 952 mesures (5.7 Hz), interval màx 204 ms (enviament 205 ms), retard p50 6 / p95 8 ms | innovació N mitjana -0.000 σ 0.029 m, E +0.000 σ 0.027 m, |màx| 0.151 m; yaw RMS 0.32° màx 0.91° | ratio posició p95 0.015 màx 0.060 (>1: 0), yaw p95 0.002 (>1: 0) | gir del marc EV->EKF2 -0.0° (error 0.039 m -> 0.039 m un cop girat)
+[nav_monitor-22] [INFO] [1796658108.932176197] [nav_monitor]:   twall_loose_s: distància mínima a la superfície 1.89 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.936912622] [nav_monitor]:   twall_checkpoint_n: distància mínima a la superfície 5.46 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.937676035] [nav_monitor]:   containers_e: distància mínima a la superfície 1.92 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.938404977] [nav_monitor]:   container_ne: distància mínima a la superfície 8.08 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.939108489] [nav_monitor]:   ruin_w: distància mínima a la superfície 4.35 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.940025423] [nav_monitor]:   ruin_nw: distància mínima a la superfície 7.23 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.940778485] [nav_monitor]:   truck_sw: distància mínima a la superfície 5.85 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.941490737] [nav_monitor]:   car_sw: distància mínima a la superfície 4.02 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.942174889] [nav_monitor]:   sandbags_s: distància mínima a la superfície 3.24 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.942930442] [nav_monitor]:   twall_se: distància mínima a la superfície 6.70 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[nav_monitor-22] [INFO] [1796658108.943650324] [nav_monitor]:   container_s: distància mínima a la superfície 6.83 m
+[nav_monitor-22] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[ev_publisher-23] Traceback (most recent call last):
+[ev_publisher-23]   File "/workspace/ros2_ws/install/drone_slam_nav/lib/drone_slam_nav/ev_publisher", line 33, in <module>
+[ev_publisher-23]     sys.exit(load_entry_point('drone-slam-nav', 'console_scripts', 'ev_publisher')())
+[ev_publisher-23]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ev_publisher-23]   File "/workspace/ros2_ws/build/drone_slam_nav/drone_slam_nav/ev_publisher.py", line 202, in main
+[ev_publisher-23]     rclpy.spin(node)
+[ev_publisher-23]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[ev_publisher-23]     executor.spin_once()
+[ev_publisher-23]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[ev_publisher-23]     self._spin_once_impl(timeout_sec)
+[ev_publisher-23]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[ev_publisher-23]     handler, entity, node = self.wait_for_ready_callbacks(
+[ev_publisher-23]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ev_publisher-23]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[ev_publisher-23]     return next(self._cb_iter)
+[ev_publisher-23]            ^^^^^^^^^^^^^^^^^^^
+[ev_publisher-23]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[ev_publisher-23]     wait_set = _rclpy.WaitSet(
+[ev_publisher-23]                ^^^^^^^^^^^^^^^
+[ev_publisher-23] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [parameter_bridge-17]: process has finished cleanly [pid 142750]
+[INFO] [kiss_icp_node-20]: process has finished cleanly [pid 142753]
+[INFO] [vigilant-25]: process has finished cleanly [pid 142758]
+[INFO] [ev_monitor-24]: process has finished cleanly [pid 142757]
+[INFO] [nav_monitor-22]: process has finished cleanly [pid 142755]
+[INFO] [ground_filter-18]: process has finished cleanly [pid 142751]
+[INFO] [fdir_node-27]: process has finished cleanly [pid 142768]
+[INFO] [fdir_monitor-28]: process has finished cleanly [pid 142773]
+[INFO] [ground_truth-16]: process has finished cleanly [pid 142749]
+[ERROR] [ev_publisher-23]: process has died [pid 142756, exit code 1, cmd '/workspace/ros2_ws/install/drone_slam_nav/lib/drone_slam_nav/ev_publisher --ros-args --params-file /tmp/launch_params_e3qcpe4b'].
+[INFO] [waypoint_flyer-26]: process has finished cleanly [pid 142761]
+[INFO] [lidar_stabilizer-19]: process has finished cleanly [pid 142752]
+[INFO] [odom_monitor-21]: process has finished cleanly [pid 142754]

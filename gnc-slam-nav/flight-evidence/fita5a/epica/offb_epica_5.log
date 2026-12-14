@@ -1,0 +1,28 @@
+[INFO] [1796513960.780449352] [offboard_test]: Objectiu ENU (5.50, -1.50, 2.00), speed 0.7 m/s, gir màx 30 °/s -> NED (-1.5, 5.5, -2.0)
+[INFO] [1796513961.421262955] [offboard_test]: Posició inicial NED (-5.52, 2.47, -2.00), yaw NED 93.7 deg
+[INFO] [1796513961.422032206] [offboard_test]: ESPERA_POSICIO -> ESCALFAMENT
+[INFO] [1796513962.421641397] [offboard_test]: ESCALFAMENT -> ACTIVAR
+[INFO] [1796513962.521640558] [offboard_test]: ACTIVAR -> ENLAIRAR
+[INFO] [1796513962.621751139] [offboard_test]: ENLAIRAR -> ANAR_A_PUNT
+[INFO] [1796513970.822215831] [offboard_test]: Objectiu assolit. Posició ENU (5.41, -1.63, 2.00). Mantinc la posició (Ctrl+C per sortir; aterra amb QGC).
+[INFO] [1796513970.823113033] [offboard_test]: ANAR_A_PUNT -> MANTENIR
+Traceback (most recent call last):
+  File "/workspace/ros2_ws/install/drone_slam_nav/lib/drone_slam_nav/offboard_test", line 33, in <module>
+    sys.exit(load_entry_point('drone-slam-nav', 'console_scripts', 'offboard_test')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ros2_ws/build/drone_slam_nav/drone_slam_nav/offboard_test.py", line 236, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+               ^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

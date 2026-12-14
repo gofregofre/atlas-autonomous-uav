@@ -1,0 +1,14 @@
+image: G6_fita4_mapa.png
+mode: trinary
+resolution: 0.10000000149011612
+origin:
+- -15.0
+- -15.0
+- 0.0
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
+frame: map
+amplada_cel: 300
+alcada_cel: 300
+nota: 'ultim /map del rosbag; valors OccupancyGrid: lliure <= 19, ocupat >= 65'

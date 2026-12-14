@@ -1,0 +1,103 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (1 m)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 30
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/Map
+      Name: Mapa d'ocupació (/map)
+      Enabled: true
+      Alpha: 0.8
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Impactes de l'escàner (vermell)
+      Enabled: true
+      Style: Flat Squares
+      Size (m): 0.08
+      Color Transformer: FlatColor
+      Color: 255; 40; 40
+      Topic:
+        Value: /depth_scan/points
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Balises
+      Enabled: true
+      Topic:
+        Value: /beacons/markers
+    - Class: rviz_default_plugins/Path
+      Name: Trajectòria real (verd)
+      Enabled: true
+      Color: 0; 200; 0
+      Line Style: Lines
+      Topic:
+        Value: /ground_truth/path
+    - Class: rviz_default_plugins/Path
+      Name: Trajectòria EKF (blau)
+      Enabled: true
+      Color: 50; 120; 255
+      Line Style: Lines
+      Topic:
+        Value: /ekf/path
+    - Class: rviz_default_plugins/Pose
+      Name: Pose real (verd)
+      Enabled: true
+      Shape: Arrow
+      Color: 0; 200; 0
+      Shaft Length: 0.8
+      Shaft Radius: 0.05
+      Head Length: 0.25
+      Head Radius: 0.12
+      Topic:
+        Value: /ground_truth/pose
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Name: EKF + el·lipse 95 % (blau/groc)
+      Enabled: true
+      Shape: Arrow
+      Color: 50; 120; 255
+      Shaft Length: 0.8
+      Shaft Radius: 0.05
+      Head Length: 0.25
+      Head Radius: 0.12
+      Covariance:
+        Value: true
+        Position:
+          Value: true
+          Color: 255; 220; 0
+          Alpha: 0.6
+          Scale: 2.448
+        Orientation:
+          Value: true
+          Frame: Local
+          Color: 255; 220; 0
+          Alpha: 0.5
+          Offset: 1
+          Scale: 2.448
+          Color Style: Unique
+      Topic:
+        Value: /ekf/pose
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Vista zenital
+      Scale: 35
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1200
+  Height: 800

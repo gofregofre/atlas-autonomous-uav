@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# ROS 2 / Colcon
+log/
+install/
+
+# ANSYS Workbench locks & temp caches
+*.lock
+.project_cache
+*.err
+*.out
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Private / archive / oversized artifacts
+00_DEFENSA_PERSONAL/
+06_ARXIU_FONTS_RAW/
+ENTREGA_DRIVE/
+DOSSIER_RECERCA_FASE1.md
+Presentacio_Web_Offline.zip

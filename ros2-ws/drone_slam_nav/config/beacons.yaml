@@ -1,0 +1,15 @@
+# Balises (landmarks) de posició coneguda, en metres, en ENU del món de Gazebo.
+# El dron apareix a l'origen del món, que coincideix amb l'origen local de PX4.
+# Única font de veritat: la fan servir beacons.launch.py, el node de mesures i l'EKF.
+world: baylands
+
+column:
+  radius: 0.3      # m
+  height: 5.5      # m
+  z_base: -1.5     # m (cota de la base; queda enterrada per si el terreny no és pla)
+
+beacons:
+  - {name: beacon_0, x: 6.0, y: 6.0, color: [1.0, 0.0, 0.0]}    # vermell
+  - {name: beacon_1, x: -6.0, y: 6.0, color: [0.0, 0.8, 0.0]}   # verd
+  - {name: beacon_2, x: -6.0, y: -6.0, color: [0.0, 0.3, 1.0]}  # blau
+  - {name: beacon_3, x: 6.0, y: -6.0, color: [1.0, 0.9, 0.0]}   # groc

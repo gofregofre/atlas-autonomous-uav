@@ -1,0 +1,108 @@
+21:31:32 dron a Gazebo (x y z):     -0.000435 0.000040 -0.098834 | objectiu ENU (-9.125, -2.75, 2.0)
+21:31:32 engegat fita5c_nav3d amb path_follower_3d (pid 2077); prendrà el control d'aquí a 45 s
+21:32:10 abans d'enlairar: cs_ev_pos: True cs_ev_yaw: True cs_gnss_pos: False | vigilant: desplaçament real-PX4 a terra (-0.00, -0.00, z -0.31) m
+[INFO] [1797024694.216077395] [path_follower_3d]: Aterraré jo mateix 8.0 s després d'assolir l'objectiu (land_after), o als 25 s encallat (stuck_land)
+[INFO] [1797024694.218382341] [path_follower_3d]: No prenc el control fins d'aquí a 45 s (start_delay)
+[nice-28] [INFO] [1797024698.049637297] [planner_3d_node]: Pla #1 (objectiu nou): passada 2 (cost de desconegut), exp 2500+693, A* 40.7 ms, total 43.5 ms; 39 vòxels -> 5 vèrtexs -> 31 punts (bspline
+[INFO] [1797024739.132433489] [path_follower_3d]: Pla rebut (31 punts, z 0.21..2.12 m). Prenc el control des de ENU (0.00, 0.00, 0.21); z a terra NED -0.21 -> consigna d'enlairament z NED -2.21 (2.0 m
+[INFO] [1797024739.133097061] [path_follower_3d]: ESPERA -> ESCALFAMENT
+[INFO] [1797024740.132165595] [path_follower_3d]: ESCALFAMENT -> ACTIVAR
+[INFO] [1797024740.232515950] [path_follower_3d]: ACTIVAR -> ENLAIRAR
+[nice-28] [INFO] [1797024743.049859630] [planner_3d_node]: Pla #2 (camí bloquejat pel mapa nou): passada 2 (cost de desconegut), exp 2500+258, A* 44.9 ms, total 47.8 ms; 39 vòxels -> 5 vèrtexs -> 3
+[nice-28] [INFO] [1797024744.041862824] [planner_3d_node]: Pla #3 (camí bloquejat pel mapa nou): passada 2 (cost de desconegut), exp 2500+175, A* 34.0 ms, total 37.5 ms; 39 vòxels -> 5 vèrtexs -> 3
+[nice-28] [WARN] [1797024746.047234661] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -2.62, 1.88)
+[nice-28] [INFO] [1797024746.048088663] [planner_3d_node]: Pla #4 (camí bloquejat pel mapa nou): passada 2 (cost de desconegut), exp 2500+87, A* 41.7 ms, total 44.1 ms; 39 vòxels -> 6 vèrtexs -> 31
+[nice-28] [WARN] [1797024747.038648582] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -2.88, 2.12)
+[nice-28] [INFO] [1797024747.039585365] [planner_3d_node]: Pla #5 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1814+0, A* 31.9 ms, total 35.3 ms; 39 vòxels -> 6 vèrtexs -> 29 punt
+[INFO] [1797024749.082320753] [path_follower_3d]: Enlairat: ENU (-0.00, 0.01, 2.06)
+[INFO] [1797024749.083514126] [path_follower_3d]: Demano un pla nou des de l'aire: objectiu ENU (-9.12, -2.75, 2.00)
+[INFO] [1797024749.083997157] [path_follower_3d]: ENLAIRAR -> REPLANIFICAR
+[nice-28] [INFO] [1797024749.084143497] [planner_3d_node]: Objectiu nou: (-9.12, -2.75, 2.00)
+[nice-28] [WARN] [1797024749.123177384] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -2.62, 1.88)
+[nice-28] [INFO] [1797024749.123990957] [planner_3d_node]: Pla #6 (objectiu nou): passada 1 (cost de lliure), exp 2049+0, A* 35.4 ms, total 38.1 ms; 41 vòxels -> 5 vèrtexs -> 29 punts (bspline_s0), 
+[INFO] [1797024750.033462634] [path_follower_3d]: Pla nou des de l'aire: 29 punts, z 1.88..3.63 m
+[INFO] [1797024750.034376277] [path_follower_3d]: REPLANIFICAR -> SEGUIR
+[INFO] [1797024750.086958010] [path_follower_3d]: Giro quiet 165° abans d'avançar
+[nice-28] [WARN] [1797024756.045382464] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -2.88, 2.12)
+[nice-28] [INFO] [1797024756.046035986] [planner_3d_node]: Pla #7 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1972+0, A* 36.2 ms, total 38.9 ms; 41 vòxels -> 6 vèrtexs -> 29 punt
+[nice-28] [WARN] [1797024757.020644820] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 2.12)
+[nice-28] [INFO] [1797024757.021346952] [planner_3d_node]: Pla #8 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1707+0, A* 17.8 ms, total 20.0 ms; 38 vòxels -> 4 vèrtexs -> 26 punt
+[nice-28] [WARN] [1797024759.045804296] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 2.12)
+[nice-28] [INFO] [1797024759.046438088] [planner_3d_node]: Pla #9 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1731+0, A* 36.1 ms, total 38.3 ms; 34 vòxels -> 5 vèrtexs -> 24 punt
+[nice-28] [WARN] [1797024761.037379000] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 2.12)
+[nice-28] [INFO] [1797024761.038960614] [planner_3d_node]: Pla #10 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1015+0, A* 24.5 ms, total 28.4 ms; 29 vòxels -> 4 vèrtexs -> 20 pun
+[nice-28] [WARN] [1797024762.026862274] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 2.12)
+[nice-28] [INFO] [1797024762.028240588] [planner_3d_node]: Pla #11 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 757+0, A* 16.4 ms, total 20.0 ms; 27 vòxels -> 4 vèrtexs -> 19 punt
+[nice-28] [WARN] [1797024772.011768345] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.88, 2.12)
+[nice-28] [INFO] [1797024772.014012270] [planner_3d_node]: Pla #12 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1+0, A* 3.5 ms, total 4.1 ms; 2 vòxels -> 2 vèrtexs -> 3 punts (rec
+[INFO] [1797024772.032267950] [path_follower_3d]: Giro quiet 83° abans d'avançar
+[nice-28] [WARN] [1797024773.005625239] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 1.12)
+[nice-28] [INFO] [1797024773.007297073] [planner_3d_node]: Pla #13 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1+0, A* 2.3 ms, total 2.9 ms; 2 vòxels -> 2 vèrtexs -> 3 punts (rec
+[INFO] [1797024774.634582188] [path_follower_3d]: Làser cap avall (1.71 m): 4 vòxels de sota vistos lliures
+[WARN] [1797024774.635340350] [path_follower_3d]: Aturat: vòxel desconegut a 0.56 m pel camí, a ENU (-8.85, -2.50, 1.80): espero que el mapa el vegi lliure o un pla nou
+[INFO] [1797024776.685088447] [path_follower_3d]: Làser cap avall (1.73 m): 4 vòxels de sota vistos lliures
+[INFO] [1797024778.686377711] [path_follower_3d]: Làser cap avall (1.77 m): 4 vòxels de sota vistos lliures
+[INFO] [1797024780.735160295] [path_follower_3d]: Làser cap avall (1.80 m): 4 vòxels de sota vistos lliures
+[nice-28] [WARN] [1797024782.011931120] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 2.12)
+[nice-28] [INFO] [1797024782.013338354] [planner_3d_node]: Pla #14 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1+0, A* 3.9 ms, total 5.0 ms; 2 vòxels -> 2 vèrtexs -> 2 punts (rec
+[INFO] [1797024782.033720770] [path_follower_3d]: Camí vist i lliure: reprenc el seguiment
+[INFO] [1797024782.482665365] [path_follower_3d]: Objectiu assolit: ENU (-8.84, -2.57, 2.31), a 0.19 m de (-8.88, -2.62, 2.12). Mantinc la posició.
+[nice-28] [WARN] [1797024783.010883947] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -2.38, 2.12)
+[nice-28] [INFO] [1797024783.013616374] [planner_3d_node]: Pla #15 (camí bloquejat pel mapa nou): passada 0 (), exp 0+0, A* 3.8 ms, total 4.4 ms; 1 vòxels -> 2 vèrtexs -> 2 punts (recte), 0.36 m, z
+[INFO] [1797024783.033644549] [path_follower_3d]: Giro quiet 125° abans d'avançar
+[nice-28] [WARN] [1797024786.009699242] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -2.38, 1.38)
+[nice-28] [INFO] [1797024786.012579019] [planner_3d_node]: Pla #16 (camí bloquejat pel mapa nou): passada 0 (), exp 0+0, A* 3.5 ms, total 4.1 ms; 1 vòxels -> 2 vèrtexs -> 2 punts (recte), 0.92 m, z
+[INFO] [1797024787.334838667] [path_follower_3d]: Làser cap avall (1.58 m): 4 vòxels de sota vistos lliures
+[WARN] [1797024787.335883320] [path_follower_3d]: Aturat: vòxel desconegut a 0.43 m pel camí, a ENU (-8.97, -2.49, 1.83): espero que el mapa el vegi lliure o un pla nou
+[nice-28] [WARN] [1797024788.004001054] [planner_3d_node]: Sense camí (camí bloquejat pel mapa nou): l'A* no troba camí (sense_cami); exp 5+0, 2.3 ms
+[WARN] [1797024788.032617802] [path_follower_3d]: Aturat: el planificador no troba camí (/plan buit)
+[nice-28] [WARN] [1797024789.010116029] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 4+0, 3.8 ms
+[nice-28] [WARN] [1797024790.010974730] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 4+0, 3.9 ms
+[nice-28] [WARN] [1797024791.011514990] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 4+0, 4.8 ms
+[nice-28] [WARN] [1797024792.013410263] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 3+0, 4.6 ms
+[nice-28] [WARN] [1797024793.012091257] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 3+0, 3.7 ms
+[nice-28] [WARN] [1797024794.009600309] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 3+0, 4.4 ms
+[nice-28] [WARN] [1797024795.009888947] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 3+0, 3.9 ms
+[WARN] [1797024795.382353263] [path_follower_3d]: ENCALLAT 8.0 s (el planificador no troba camí (/plan buit)): NO avanço a cegues; espero el mapa o un pla nou (LAND als 25 s)
+[nice-28] [WARN] [1797024796.003211446] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 3+0, 2.3 ms
+[nice-28] [WARN] [1797024797.008904520] [planner_3d_node]: Sense camí (sense camí): l'A* no troba camí (sense_cami); exp 3+0, 3.8 ms
+[nice-28] [WARN] [1797024798.010585351] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-8.88, -2.62, 1.12)
+[nice-28] [INFO] [1797024798.012904587] [planner_3d_node]: Pla #17 (sense camí): passada 0 (), exp 0+0, A* 3.9 ms, total 4.4 ms; 1 vòxels -> 2 vèrtexs -> 2 punts (recte), 1.10 m, z 1.12..2.22 m. V�
+[INFO] [1797024798.034642827] [path_follower_3d]: Làser cap avall (1.63 m): 4 vòxels de sota vistos lliures
+[INFO] [1797024798.036252691] [path_follower_3d]: Camí vist i lliure: reprenc el seguiment
+[nice-28] [WARN] [1797024799.010173947] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -3.88, 2.12)
+[nice-28] [INFO] [1797024799.012991445] [planner_3d_node]: Pla #18 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1+0, A* 3.3 ms, total 4.0 ms; 2 vòxels -> 2 vèrtexs -> 3 punts (rec
+[INFO] [1797024799.034052342] [path_follower_3d]: Giro quiet 125° abans d'avançar
+[nice-28] [WARN] [1797024800.009360862] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -3.88, 2.12)
+[nice-28] [INFO] [1797024800.011903529] [planner_3d_node]: Pla #19 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 2+0, A* 3.1 ms, total 3.8 ms; 3 vòxels -> 2 vèrtexs -> 4 punts (rec
+[INFO] [1797024802.985617687] [path_follower_3d]: Làser cap avall (1.09 m): 3 vòxels de sota vistos lliures
+[WARN] [1797024802.986818410] [path_follower_3d]: Aturat: vòxel desconegut a 0.24 m pel camí, a ENU (-8.95, -2.80, 1.70): espero que el mapa el vegi lliure o un pla nou
+[INFO] [1797024805.035347645] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024807.084384360] [path_follower_3d]: Làser cap avall (1.11 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024809.135476171] [path_follower_3d]: Làser cap avall (1.09 m): 3 vòxels de sota vistos lliures
+[WARN] [1797024810.987101767] [path_follower_3d]: ENCALLAT 8.0 s (vòxel desconegut a 0.19 m pel camí, a ENU (-8.93, -2.78, 1.71)): NO avanço a cegues; espero el mapa o un pla nou (LAND als 25 s)
+[INFO] [1797024811.185774469] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024813.186469070] [path_follower_3d]: Làser cap avall (1.09 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024815.235300193] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024817.284899227] [path_follower_3d]: Làser cap avall (1.11 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024819.285806997] [path_follower_3d]: Làser cap avall (1.09 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024821.335273049] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024823.335738748] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024825.384987188] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[INFO] [1797024827.434012177] [path_follower_3d]: Làser cap avall (1.10 m): 3 vòxels de sota vistos lliures
+[WARN] [1797024827.987024103] [path_follower_3d]: ENCALLAT 25.0 s (vòxel desconegut a 0.25 m pel camí, a ENU (-8.96, -2.78, 1.70)): demano LAND aquí. L'objectiu NO s'ha assolit
+[INFO] [1797024827.987908475] [path_follower_3d]: SEGUIR -> ATERRAR
+[INFO] [1797024828.032187206] [path_follower_3d]: Demanant aterratge (LAND) a PX4...
+[INFO] [1797024828.082033402] [path_follower_3d]: ATERRAR -> ATERRANT
+[nice-28] [WARN] [1797024831.008839599] [planner_3d_node]: Objectiu dins de la zona inflada o fora de z: el moc a (-9.12, -3.88, 2.12)
+[nice-28] [INFO] [1797024831.010841655] [planner_3d_node]: Pla #20 (camí bloquejat pel mapa nou): passada 1 (cost de lliure), exp 1+0, A* 3.2 ms, total 3.7 ms; 2 vòxels -> 2 vèrtexs -> 3 punts (rec
+[INFO] [1797024834.632067021] [path_follower_3d]: ATERRANT -> ATERRAT
+21:33:55 final de path_follower_3d: aterrat
+21:33:55 ATENCIÓ: el seguidor ha aterrat per ENCALLAMENT, no a l'objectiu (el vol NO compta)
+21:34:00 dron a Gazebo:     [-8.895500 -2.586870 0.389959]
+21:34:11 pila tancada; processos vius: 0
+Vigilant: estat final PREPARAT; error PX4-real amb el dron armat: màx 0.126 m, RMS 0.053 m (1889 mostres); alçada màx 0.252 m, RMS 0.151 m (1889 mostres)
+RESUM FINAL: dist 17.05 m | n=1442: RMS xy 0.041 m (màx 0.15), RMS yaw  0.38° (màx  1.4°), màx |dz| 0.55 m | latència mitja 5.6 ms
+RESUM: MÍNIM a superfície: 0.79 m (hesco_w, dron a (-8.73, -2.69, 1.94)), marge sobre el radi del dron +0.41 m [OK] | objectiu: mínim 1.20 m | v màx 0.87 m/s | z [1.00, 3.21] m
+RESUM TOTAL: 1367 mesures (9.2 Hz), interval màx 200 ms (enviament 202 ms), retard p50 6 / p95 8 ms | innovació N mitjana +0.001 σ 0.025 m, E +0.003 σ 0.021 m, |màx| 0.148 m; yaw RMS 0.90° màx 4.14° | ratio posició p95 0.014 màx 0.074 (>1: 0), yaw p95 0.026 (>1: 0) | gir del marc EV->EKF2 +0.0° (error 0.033 m -> 0.033 m un cop girat)
+21:34:11 fet c2n | logs a /workspace/media_export/vols/c2n

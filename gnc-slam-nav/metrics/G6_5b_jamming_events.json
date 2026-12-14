@@ -1,0 +1,37 @@
+{
+  "vol": "fdir_atac_jamming_v2.csv",
+  "atac": "JAMMING",
+  "motiu_alarma": "R1_GAP",
+  "rellotge": "t_s del CSV G6_5b_*_fdir.csv (segons des que arrenca el jutge fdir_monitor)",
+  "esdeveniments_s": {
+    "inici_atac": 70.92,
+    "sospita": 71.126,
+    "alarma_gps": 71.176,
+    "ordre_43006_enviada": 71.176,
+    "ack_43006": 71.18,
+    "obertura_fdir_ev_gate": 71.215,
+    "isolat": 71.217,
+    "recuperat_sense_gps": 71.487,
+    "cs_ev_pos_true_dds": 71.485,
+    "ekf2_en_lidar_ulog": 71.485
+  },
+  "retards_ms": {
+    "alarma_des_atac": 256,
+    "sospita_des_atac": 206,
+    "ack_des_alarma_fdir_node": 5,
+    "porta_des_alarma": 38,
+    "gnss_off_des_alarma": 6,
+    "cs_ev_pos_des_alarma_dds_5Hz": 309,
+    "atac_a_ekf2_visio_ulog": 565
+  },
+  "fonts": {
+    "inici_atac, sospita, alarma_gps, retards": "línies VEREDICTE FDIR del fdir_monitor (launch log)",
+    "ordre_43006_enviada, ack_43006, obertura_fdir_ev_gate, isolat, recuperat": "rellotge de paret del fdir_node/ev_publisher (launch log), alineat amb l'alarma",
+    "ekf2_en_lidar_ulog": "veredicte del jutge (atac -> EKF2 en visió, mesurat amb l'ulog)",
+    "nota": "l'ordre 43006 s'envia en el mateix callback que l'alarma (fdir_node)"
+  },
+  "comprovacio_csv_20Hz": {
+    "primera_mostra_alarma_o_posterior_s": 71.21,
+    "primera_mostra_cs_ev_pos_true_s": 71.51
+  }
+}

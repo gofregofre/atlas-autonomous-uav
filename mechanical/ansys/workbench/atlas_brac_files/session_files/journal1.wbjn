@@ -1,0 +1,34 @@
+# encoding: utf-8
+# 2025 R1
+SetScriptVersion(Version="25.1.122")
+fileType1 = GetFileType(Name="GeometryFileType")
+ImportFile(
+    FilePath="C:/Users/jofre.lazaro/Downloads/Braç Tasca Obligatoria Simulacio.STEP",
+    FileType=fileType1)
+template1 = GetTemplate(
+    TemplateName="Static Structural",
+    Solver="ANSYS")
+system1 = GetSystem(Name="Geometry")
+system2 = template1.CreateSystem(
+    Position="Right",
+    RelativeTo=system1)
+system1.Delete()
+geometry1 = system2.GetContainer(ComponentName="Geometry")
+geometry1.SetFile(FilePath="C:/Users/jofre.lazaro/Downloads/Braç Tasca Obligatoria Simulacio.STEP")
+modelComponent1 = system2.GetComponent(Name="Model")
+modelComponent1.Refresh()
+system2.Delete()
+RunScript(FilePath="C:/Users/jofre.lazaro/Downloads/ansys-20261210T115634Z-1-001/ansys/1_workbench_setup.wbjn")
+Save(Overwrite=True)
+Save(Overwrite=True)
+Save(Overwrite=True)
+Save(Overwrite=True)
+Save(Overwrite=True)
+Save(Overwrite=True)
+Save(Overwrite=True)
+system3 = GetSystem(Name="SYS")
+results1 = system3.GetContainer(ComponentName="Results")
+results1.Edit()
+model1 = system3.GetContainer(ComponentName="Model")
+model1.Exit()
+Save(Overwrite=True)

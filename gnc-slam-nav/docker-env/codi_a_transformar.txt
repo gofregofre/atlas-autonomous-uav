@@ -1,0 +1,516 @@
+import numpy as np
+import math
+import matplotlib as mpl
+from matplotlib import pyplot as plt 
+from IPython.display import FileLink # Necessari per generar un link on surti la imatge i es pugui descarregar des d'allà
+from IPython.display import clear_output
+
+sigma_r = 0.05  # 5 cm d'error en distància
+sigma_phi = np.deg2rad(1.0)  # 1 grau d'error en angle
+
+# Matriu de covariància Qt
+Q = np.array([[sigma_r**2, 0.0],
+               [0.0, sigma_phi**2]])
+
+def angle_wrap(angle):
+        # Aquesta funció manté l'angle entre -pi i pi.
+        return (angle + np.pi) % (2 * np.pi) - np.pi
+class Robotito: # Classe reutilitzada del EKF
+
+    def __init__(self, x_inicial, y_inicial, theta_inicial, alpha1, alpha2, alpha3, alpha4):
+        self.x = x_inicial
+        self.y = y_inicial
+        self.theta = theta_inicial
+
+        self.a1 = alpha1
+        self.a2 = alpha2
+        self.a3 = alpha3
+        self.a4 = alpha4
+
+    def actualitzar_posicio(self, transicio, rotacio_1, rotacio_2): 
+        self.x = self.x + transicio * np.cos(self.theta + rotacio_1)
+        self.y = self.y + transicio * np.sin(self.theta + rotacio_1)
+        self.theta = self.theta + rotacio_1 + rotacio_2
+
+        mu_ideal = np.array([[self.x], 
+                             [self.y], 
+                             [self.theta]])
+
+        return mu_ideal
+
+    def matrius_prediction(self, mu, transicio, rotacio_1, rotacio_2):
+        G_t = np.array([[1, 0, -transicio * np.sin(self.theta + rotacio_1)],
+                        [0, 1, transicio * np.cos(self.theta + rotacio_1)],
+                        [0, 0, 1]])
+
+        V_t = np.array([[-transicio * np.sin(self.theta + rotacio_1), np.cos(self.theta + rotacio_1), 0],
+                        [transicio * np.cos(self.theta + rotacio_1), np.sin(self.theta + rotacio_1), 0],
+                        [1, 0, 1]])
+        
+        M_t = np.identity(3)
+        M_t[[0], [0]] = self.a1 * rotacio_1**2 + self.a2 * rotacio_2**2
+        M_t[[1], [1]] = self.a3 * transicio**2 + self.a4 * (rotacio_1**2 + rotacio_2**2)
+        M_t[[2], [2]] = self.a1 * rotacio_1**2 + self.a2 * transicio**2
+        
+        return G_t, V_t, M_t
+
+    def matrius_correction(self, mu_predita, land_x, land_y):
+        j = land_x - mu_predita[0, 0]
+        k = land_y - mu_predita[1, 0]
+        
+        # Simplificat aprofitant que ja s'ha calculat j i k
+        l = j**2 + k**2 
+        
+        H_t = np.array([[-j / math.sqrt(l), -k / math.sqrt(l), 0.0],
+                        [k / l, -j / l, -1.0]])
+              
+        return H_t
+
+    def range_bearing(self, x_landmark, y_landmark):
+        vec_1 = np.array([x_landmark, y_landmark])
+        vec_2 = np.array([self.x, self.y])
+
+        vec = vec_1 - vec_2
+    
+        comp_1 = np.linalg.norm(vec)
+        comp_2 = np.arctan2(y_landmark - self.y, x_landmark - self.x) - self.theta
+
+        h = np.array([[comp_1], 
+                      [angle_wrap(comp_2)]])
+
+        soroll = np.random.multivariate_normal([0, 0], Q).reshape(2, 1)
+        z = h + soroll
+
+        return z
+def predict(mu_anterior, sigma, transicio, rotacio_1, rotacio_2, R): # Funcions també reutilitzades
+    
+    G, V, M = robotet.matrius_prediction(mu_anterior, transicio, rotacio_1, rotacio_2)
+
+    # La predicció de la mu es fa amb matemàtica manual per no barrejar
+    # la realitat (l'objecte robotet) amb el cervell (la variable mu).
+    
+    mu_x = mu_anterior[0, 0] + transicio * np.cos(mu_anterior[2, 0] + rotacio_1)
+    mu_y = mu_anterior[1, 0] + transicio * np.sin(mu_anterior[2, 0] + rotacio_1)
+    mu_theta = angle_wrap(mu_anterior[2, 0] + rotacio_1 + rotacio_2)
+    
+    mu_predita = np.array([[mu_x], 
+                           [mu_y], 
+                           [mu_theta]])
+    
+    sigma_predita = G @ sigma @ G.T + V @ M @ V.T + R
+    
+    return mu_predita, sigma_predita
+
+def correct(mu_predita, sigma_predita, llista_z_reals, llista_landmarks, Q):
+
+    for z_mesura_real, coordenades in zip(llista_z_reals, llista_landmarks):
+
+        land_x = coordenades[0]
+        land_y = coordenades[1]
+
+        mu_x = mu_predita[0, 0]
+        mu_y = mu_predita[1, 0]
+        mu_theta = mu_predita[2, 0]
+        
+        z_predita_1 = math.sqrt((land_x - mu_x)**2 + (land_y - mu_y)**2)
+        z_predita_2 = np.arctan2(land_y - mu_y, land_x - mu_x) - mu_theta
+        z_predita = np.array([[z_predita_1], 
+                              [angle_wrap(z_predita_2)]])
+
+        H = robotet.matrius_correction(mu_predita, land_x, land_y)
+        
+        aux = np.linalg.inv(H @ sigma_predita @ H.T + Q)
+        K = sigma_predita @ H.T @ aux
+    
+        innovacio = z_mesura_real - z_predita
+        innovacio[1, 0] = angle_wrap(innovacio[1, 0])
+        
+        mu_predita = mu_predita + K @ innovacio
+        mu_predita[2, 0] = angle_wrap(mu_predita[2, 0]) 
+        
+        I = np.identity(3) 
+        sigma_predita = (I - K @ H) @ sigma_predita
+
+    return mu_predita, sigma_predita
+
+def generar_elipse_covariancia(mu_predita, sigma_predita, factor_escala):
+    
+    sigma_xy = sigma_predita[0:2, 0:2] 
+    mu_xy = mu_predita[0:2, :]
+    
+    num_punts = 100
+    # Es genera un vector d'angles d'0 a 2*pi radians
+    theta = np.linspace(0, 2 * np.pi, num_punts)
+
+    # Es calcula les coordenades X i Y del cercle unitari
+    x_cercle = factor_escala * np.cos(theta) 
+    y_cercle = factor_escala * np.sin(theta)
+
+    # S'apilen les coordenades en una matriu 2x100
+    cercle_unitari = np.vstack([x_cercle, y_cercle])
+    
+    val_propis, m_vec_propis = np.linalg.eig(sigma_xy)
+
+    # Cal crear la matriu de valors propis
+    m_val_propis = np.diag(val_propis)
+
+    # Aplicant la teoria
+    m_transformacio = m_vec_propis @ np.sqrt(m_val_propis)
+
+    # Ara només cal fer la transformacio P_el·lipse = A P_circumferencia + μ
+    ellipse = m_transformacio @ cercle_unitari + mu_xy
+
+    return ellipse, cercle_unitari
+def prob_to_logodds(p):
+    # Converteix una probabilitat en un valor log-odds
+    return np.log(p / (1.0 - p))
+
+def logodds_to_prob(l):
+    # Converteix un valor log-odds de nou a probabilitat (per a imshow)
+    return 1.0 - (1.0 / (1.0 + np.exp(l)))
+
+def moviments_limitats(x, y, columnes, files): 
+    # Funcio automatitzada dels possibles moviments que pot fer el robot feta per IA per estalviar-me temps
+    return [
+        (x + dx, y + dy) 
+        for dx in [-1, 0, 1] 
+        for dy in [-1, 0, 1] 
+        if not (dx == 0 and dy == 0) 
+        and 0 <= (x + dx) < columnes  
+        and 0 <= (y + dy) < files     
+    ]
+
+def calcular_cost_transicio(x_act, y_act, x_nou, y_nou, grid_logodds): 
+    # Es llegeix el valor en LOG-ODDS de la casella on volem anar
+    valor_logodds = grid_logodds[y_nou, x_nou]
+    
+    # Es converteix el log-odds a probabilitat pura (de 0.0 a 1.0)
+    probabilitat_desti = logodds_to_prob(valor_logodds)
+    
+    # Si la probabilitat és superior al llindar d'obstacle, el cost és infinit. D'aquesta manera el robot no anirà per cel·les que no estiguin descobertes
+    if probabilitat_desti >= 0.5: 
+        return float('inf')
+        
+    # 4. Calculem la distància física de la passa (1 per recte, 1.414 per diagonal)
+    dx = abs(x_nou - x_act)
+    dy = abs(y_nou - y_act)
+    
+    if dx == 1 and dy == 1:
+        distancia = math.sqrt(2)
+    else:
+        distancia = 1.0
+        
+    K = 5.0
+    cost_total = distancia * (1.0 + K * probabilitat_desti)
+    
+    return cost_total
+
+def calcular_cost_heuristic(x_act, y_act, x_goal, y_goal):
+    vec_1 = np.array([x_goal, y_goal])
+    vec_2 = np.array([x_act, y_act])
+
+    vec = vec_1 - vec_2
+    
+    cost_h = np.linalg.norm(vec)
+
+    return cost_h
+        
+class GridMap2D:
+    
+    def __init__(self, files, columnes, x_inicial, y_inicial): # Com si cada component de la matriu fos 1x1
+        log_odds_prior = prob_to_logodds(0.5)
+        self.grid_logodds = np.full((files, columnes), log_odds_prior)
+        self.x = x_inicial
+        self.y = y_inicial
+        self.columnes = columnes
+        self.files = files
+        self.historial_posicions = np.array([[x_inicial, y_inicial]]) # Crearé només una matriu i quan faci el plot ja triaré les files/columnes que vulgui  
+    
+    def actualitzar_posicio(self, nova_x, nova_y, nova_theta, observacions_Z):
+        
+        res = 0.1
+        O = 50
+
+        self.x = nova_x
+        self.y = nova_y
+        self.theta = nova_theta 
+
+        l_cel = self.grid_logodds.copy()
+
+        celes_lliures_globals = set() # El set() garanteix que no s'afegeixin duplicats a les llistes
+        celes_ocupades_globals = set()
+
+        for z in observacions_Z:
+            
+            r = z[0, 0]
+            phi = z[1, 0]
+
+            num_passos = math.floor(r / res) 
+            angle_global = nova_theta + phi
+
+            for aux in range(num_passos):
+                px = nova_x + aux * res * np.cos(angle_global)
+                py = nova_y + aux * res * np.sin(angle_global)
+                
+                
+                cx = math.floor(px / res) + O 
+                cy = math.floor(py / res) + O
+                
+                celes_lliures_globals.add((cx, cy))
+
+            px_obs = nova_x + r * np.cos(angle_global)
+            py_obs = nova_y + r * np.sin(angle_global)
+        
+            cx_obs = math.floor(px_obs / res) + O
+            cy_obs = math.floor(py_obs / res) + O
+
+            celes_ocupades_globals.add((cx_obs, cy_obs))
+
+        # A l'utilitzar el floor, pot ser que es "creein" cel·les que acabin a les dues llistes i no pot ser
+        celes_lliures_globals.difference_update(celes_ocupades_globals) # És com fer celes_lliures_globals = celes_lliures_globals - celes_ocupades_globals
+
+        # S'actualitzen els valors de les cel·les de la matriu i s'assegura que estiguin dins d'aquesta
+        for (cx, cy) in celes_lliures_globals:
+            if 0 <= cx < self.columnes and 0 <= cy < self.files:
+                l_cel[cy, cx] += prob_to_logodds(0.15) - prob_to_logodds(0.5)
+        
+        for (cx, cy) in celes_ocupades_globals:
+            if 0 <= cx < self.columnes and 0 <= cy < self.files:
+                l_cel[cy, cx] += prob_to_logodds(0.85) - prob_to_logodds(0.5)
+
+        self.grid_logodds = l_cel
+    
+    def A_star(self, x_act, y_act, x_goal, y_goal, grid_probabilitats):
+
+        actual = (x_act, y_act)
+        origen = (x_act, y_act)
+        goal = (x_goal, y_goal)
+
+        g = 0
+
+        o = [[actual, g, origen]]
+        c = []
+
+        es_possible = True
+        trajectoria = []
+        
+        while actual != (x_goal, y_goal) and es_possible:
+
+            if len(o) == 0:
+                es_possible = False
+            else:
+                costs_nodes = []
+                costs = []
+
+                for node in o:
+                    h = calcular_cost_heuristic(node[0][0], node[0][1], x_goal, y_goal)
+                    cost = node[1] + h 
+                    costs_nodes.append((node[0][0], node[0][1], cost)) # Es guarda quant costa anar a cada node
+
+                for cost_ind in costs_nodes:
+                    costs.append(cost_ind[2])
+
+                cost_minim = min(costs)
+                i = costs.index(cost_minim)
+
+                millor_node = o[i]
+
+                actual = (millor_node[0][0], millor_node[0][1])
+
+                o.remove(millor_node)
+                c.append(millor_node)
+
+                if millor_node[0] == goal:
+                    actual = (x_goal, y_goal)
+                else:
+                    nodes_total = moviments_limitats(millor_node[0][0], millor_node[0][1], self.columnes, self.files)
+
+                    for nodes in nodes_total:
+                         
+                        if not any(nodes == paquet[0] for paquet in c):
+                                
+                            nodes_possibles = []
+                        
+                            g = calcular_cost_transicio(actual[0], actual[1], nodes[0], nodes[1], grid_probabilitats)
+                            h = calcular_cost_heuristic(nodes[0], nodes[1], x_goal, y_goal)
+                            
+                            nodes_possibles.append([nodes, g + millor_node[1], actual])
+
+                            for node in nodes_possibles:
+
+                                if not any(node[0] == paquet[0] for paquet in o): # Si no es fa servir el any, es podria afegir a la llista un node amb les mateixes coordenades físiques però que s'hi arribat d'una manera diferent
+                                    o.append(node)
+                                    
+                                else:
+                                    j = 0
+                                    
+                                    for comp in o:
+                                        if comp[0] != node[0]:
+                                            j += 1
+                                        else:
+                                            i = j
+                                    
+                                    if node[1] < o[i][1]:
+                                        o[i][1] = node[1]
+                                        o[i][2] = node[2]
+
+        goal_aux = goal
+        
+        while goal_aux != origen:
+            for comp in c:
+                if comp[0] == goal_aux:
+                    pos = comp[0]
+                    goal_aux = comp[2]
+                    trajectoria.append(pos)
+                    break
+        
+        trajectoria.append(origen)
+
+        return trajectoria
+R = np.identity(3) * 0.1 
+
+mu = np.array([[0], 
+               [0],
+               [0]]) # Vector columna 3x1
+sigma = np.identity(3) * 500
+
+x_inicial = 0
+y_inicial = 0
+theta_inicial = 0
+
+llista_landmarks = []
+
+x_g = float(input("Introdueix la coordenada X_goal: "))
+y_g = float(input("Introdueix la coordenada Y_goal: "))
+
+x_goal = math.floor(x_g / 0.1) + 50
+y_goal = math.floor(y_g / 0.1) + 50
+
+num_landmarks = int(input("Introdueix la quantitat d'objectes en el mapa: "))
+
+for land in range(num_landmarks):
+    x_land = int(input(f"Coordenada X de l'objecte número {land+1}: "))
+    y_land = int(input(f"Coordenada Y de l'objecte número {land+1}: "))
+
+    land_actual = (x_land, y_land) # Han de ser tuples i no llistes!
+    
+    llista_landmarks.append(land_actual)
+    
+robotet = Robotito(x_inicial, y_inicial, theta_inicial, 0.05, 0.06, 0.02, 0.01)
+grid = GridMap2D(100, 100, 0, 0)
+
+
+desitja_continuar = True
+t = 0
+
+hist_mu_x = [mu[0, 0]] 
+hist_mu_y = [mu[1, 0]] 
+hist_real_x = [robotet.x]
+hist_real_y = [robotet.y]
+
+# Es demana l'autorització d'arrencada fora del bucle autònom
+desig = input("Desitja iniciar la navegació autònoma? (si/no): ")
+
+if desig.lower() == "si":
+    while desitja_continuar:
+        t = t + 1
+        
+        if t == 1:
+            rot1 = float(input("Rotació 1 (rad): "))
+            trans = float(input("Transició (m): "))
+            rot2 = float(input("Rotació 2 (rad): "))
+        else:
+            # Navegació 100% autònoma via A*
+            rot1 = rot1_calculada
+            trans = trans_calculada
+            rot2 = rot2_calculada
+
+        robotet.actualitzar_posicio(trans, rot1, rot2)
+
+        llista_mesures_Z = []
+        for land in llista_landmarks:
+            z_actual = robotet.range_bearing(land[0], land[1])
+            llista_mesures_Z.append(z_actual)
+
+        mu, sigma = predict(mu, sigma, trans, rot1, rot2, R)
+        mu, sigma = correct(mu, sigma, llista_mesures_Z, llista_landmarks, Q)
+
+        grid.actualitzar_posicio(mu[0][0], mu[1][0], mu[2][0], llista_mesures_Z)
+
+        # Canvi de base
+        
+        x_act = math.floor(mu[0][0] / 0.1) + 50
+        y_act = math.floor(mu[1][0] / 0.1) + 50
+
+        trajectoria = grid.A_star(x_act, y_act, x_goal, y_goal, grid.grid_logodds)
+
+        if len(trajectoria) > 1:
+            seguent_node = trajectoria[-2] 
+            x_nova = (seguent_node[0] - 50) * 0.1
+            y_nova = (seguent_node[1] - 50) * 0.1
+
+            delta_x = x_nova - mu[0, 0]
+            delta_y = y_nova - mu[1, 0]
+
+            trans_calculada = math.sqrt(delta_x**2 + delta_y**2)
+            angle_cap_objectiu = math.atan2(delta_y, delta_x)
+
+            rot1_calculada = angle_wrap(angle_cap_objectiu - mu[2, 0])
+            rot2_calculada = 0.0
+
+        elif len(trajectoria) == 1:
+            print("Objectiu assolit amb èxit!")
+            desitja_continuar = False # Atura el bucle automàticament
+
+        else:
+            print("Error: No hi ha ruta viable cap al destí.")
+            desitja_continuar = False # Atura el bucle per seguretat
+
+        ellipse, cercle_unitari = generar_elipse_covariancia(mu, sigma, 2.448)
+
+        hist_mu_x.append(mu[0, 0])
+        hist_mu_y.append(mu[1, 0])
+        hist_real_x.append(robotet.x)
+        hist_real_y.append(robotet.y)
+
+        # --- ACTUALITZACIÓ VISUAL EN TEMPS REAL (JUPYTER / COLAB) ---
+        clear_output(wait=True) # Esborra el frame anterior a la consola
+        
+        # Creem una figura més gran
+        plt.figure(figsize=(12, 10))
+
+        # 1. Dibuixar trajectòries real i estimada
+        plt.plot(hist_real_x, hist_real_y, 'g-', label='Trajectòria Real (Món)', linewidth=2)
+        plt.plot(hist_mu_x, hist_mu_y, 'b--', label='Trajectòria Estimada (EKF)', linewidth=2)
+        plt.plot(ellipse[0, :], ellipse[1, :], color='b', linewidth=2, label='El·lipse Incertesa') 
+
+        # Dibuixa quina és la ruta futura que ha calculat l'A*
+        if len(trajectoria) > 0:
+            ruta_x = [(node[0] - 50) * 0.1 for node in trajectoria]
+            ruta_y = [(node[1] - 50) * 0.1 for node in trajectoria]
+            plt.plot(ruta_x, ruta_y, 'c:', label='Ruta A* Planificada', linewidth=2)
+
+        # Dibuixa el punt de destí (Goal)
+        plt.plot((x_goal - 50) * 0.1, (y_goal - 50) * 0.1, 'yX', markersize=12, label='Fita (Goal)')
+
+        # Dibuixa balises
+        for lx, ly in llista_landmarks:
+            plt.plot(lx, ly, 'r*', markersize=15, label='Balisa (Landmark)')
+
+        # Detalls estètics i llegenda (evitant duplicats)
+        handles, labels = plt.gca().get_legend_handles_labels()
+        by_label = dict(zip(labels, handles))
+        plt.legend(by_label.values(), by_label.keys(), loc='upper left')
+
+        plt.title(f"SLAM en curs | Iteració: {t}")
+        plt.xlabel("X (metres)")
+        plt.ylabel("Y (metres)")
+        plt.grid(True)
+        plt.axis('equal')
+        
+        # Es mostra el gràfic i hi ha una pausa per pooder tenir temps a veure la imatge
+        plt.show()
+        plt.pause(0.1) # Pots ajustar aquest número per fer l'animació més ràpida o més lenta
+
+else:
+    print("Simulació cancel·lada.")

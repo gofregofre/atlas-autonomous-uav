@@ -1,0 +1,12 @@
+# Entorn Python del projecte (versions de la .venv de Windows, 2026-12-11). Python 3.12.
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+numpy==2.5.5
+pillow==13.0.0
+matplotlib==3.11.2
+fonttools==4.69.1
+brotli==1.2.1
+imageio-ffmpeg==0.8.2
+openpyxl==3.1.5
+pypandoc_binary==1.17
+pytest==9.2.0

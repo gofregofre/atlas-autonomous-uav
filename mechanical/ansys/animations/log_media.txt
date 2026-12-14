@@ -1,0 +1,7 @@
+[12:00:32] Inici export de media. OUT_DIR = E:\gofre\PER_AL_USB_BIG_HOPPER\ansys
+[12:00:32] OK  crear resultats MEDIA_*
+[12:00:32] OK  amagar llegenda/regle/triedre
+[12:00:32] OK  escala de deformacio x100
+[12:00:32] FALLA settings d'export 1920x1080 fons blanc -> global name 'GraphicsImageExportSettings' is not defined
+[12:00:32]    -> s'exportara amb la configuracio per defecte (fons de pantalla, mida de la finestra)
+[12:00:33] OK  prova de camera
