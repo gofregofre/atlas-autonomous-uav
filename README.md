@@ -94,7 +94,7 @@ atlas-autonomous-uav/
 
 ## About the Author
 
-Developed with the analytical and systems-engineering approach of an Aerospace Engineering student building progressively from foundational kinematics ([2D-Differential-Robot-Simulator](https://github.com/gofregofre/2D-Differential-Robot-Simulator)) to a full multi-sensor, GPS-denied 3D autonomous UAV architecture and its physical airframe validation. Every design choice prioritizes mathematical rigor, strict separation between estimation and ground truth, reproducible testing, and honest documentation of real physical limits.
+Developed by an Aerospace Engineering student (second year) who, not long ago, started learning Python from scratch to apply Dr. Cyrill Stachniss's `Mobile Sensing and Robotics I` course — promising back then to write scalable code *"towards future unmanned vehicle control systems."* Turns out that future arrived a bit earlier than expected. The codebase still sticks to the same obsession: mathematical rigor, computational efficiency, and never trusting a sensor until the numbers actually hold up.
 
 ---
 
@@ -174,7 +174,7 @@ Un projecte integral d'enginyeria de dron autònom desenvolupat des de zero com 
 
 ## Sobre l'Autor
 
-Desenvolupat amb l'enfocament analític i d'enginyeria de sistemes d'un estudiant d'Enginyeria Aeroespacial que ha evolucionat des dels fonaments de la cinemàtica ([2D-Differential-Robot-Simulator](https://github.com/gofregofre/2D-Differential-Robot-Simulator)) fins a una arquitectura completa de dron autònom 3D multi-sensor sense GPS i la validació estructural del seu xassís. Cada decisió prioritza el rigor matemàtic, la separació estricta entre estimació i *ground truth*, la verificació automatitzada i la documentació honesta dels límits físics reals.
+Desenvolupat per un estudiant d'Enginyeria Aeroespacial (segon curs) que, no fa tant, va començar a aprendre Python des de zero per poder aplicar els coneixements del curs `Mobile Sensing and Robotics I` del `Dr. Cyrill Stachniss` — prometent aleshores escriure codi escalable *"cap a futurs sistemes de control de vehicles no tripulats"*. Sembla que aquell futur ha arribat una mica abans del previst. El codi manté exactament la mateixa obsessió: rigor matemàtic, eficiència computacional i no refiar-se mai d'un sensor fins que els números quadrin de debò.
 
 ## Com executar el projecte
 
