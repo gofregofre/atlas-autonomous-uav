@@ -57,11 +57,12 @@
   }
 
   /* ---------------- menú */
+  var IS_CA = (document.documentElement.lang || "en").toLowerCase().slice(0, 2) === "ca";
   function openMenu(on) {
     menuOpen = on;
     menu.hidden = !on;
     burger.setAttribute("aria-expanded", String(on));
-    burger.setAttribute("aria-label", on ? "Tanca el menú" : "Obre el menú");
+    burger.setAttribute("aria-label", IS_CA ? (on ? "Tanca el menú" : "Obre el menú") : (on ? "Close menu" : "Open menu"));
     if (on) { var f = menu.querySelector("a"); if (f) f.focus(); } else burger.focus();
   }
   burger.addEventListener("click", function () { openMenu(!menuOpen); });

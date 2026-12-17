@@ -72,6 +72,13 @@ body[data-tone="paper"] .bar { color: var(--tinta); background: linear-gradient(
 .bar__nav { display: flex; gap: 2vw; }
 .bar__nav a { text-decoration: none; }
 .bar__nav a:hover, .bar__nav a[aria-current="true"] { text-decoration: underline; text-underline-offset: .3em; }
+.bar__lang { display: inline-flex; align-items: center; gap: .45em; font-size: .88em; letter-spacing: .04em;
+  border: 1px solid var(--linia-fosc); padding: .15em .55em; }
+body[data-tone="paper"] .bar__lang { border-color: var(--linia-clar); }
+.bar__lang a { text-decoration: none; opacity: .65; }
+.bar__lang a:hover { opacity: 1; text-decoration: underline; text-underline-offset: .25em; }
+.bar__lang strong { font-weight: 700; opacity: 1; }
+.bar__lang span { opacity: .45; }
 .burger { width: 2.2em; height: 1.4em; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
   display: flex; flex-direction: column; justify-content: space-between; }
 .burger span { display: block; height: 1px; background: currentColor; }

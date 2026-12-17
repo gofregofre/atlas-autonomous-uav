@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ca" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIG HOPPER — defensa del projecte ATLAS</title>
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body data-tone="dark">
+
+<a class="skip" href="#gnc">Salta al contingut</a>
+
+<header class="bar" id="bar">
+  <a class="bar__mark" href="#inici">Lil-Hopper</a>
+  <nav class="bar__nav" aria-label="Seccions">
+    <a href="#gnc">GNC</a>
+    <a href="#mecanica">Hardware</a>
+    <a href="#simulacio">Càlcul FEM</a>
+    <a href="#limits">Límits</a>
+  </nav>
+  <div class="bar__lang" aria-label="Idioma"><a href="../index.html" lang="en" hreflang="en">EN</a><span>/</span><strong aria-current="page">CA</strong></div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Obre el menú">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="Menú">
+    <a class="menu__big" href="#gnc">GNC</a>
+    <p class="menu__sub">Del meu programa en Python al vol autònom sense GPS, amb fum i sota atac</p>
+    <a class="menu__big" href="#mecanica">Hardware</a>
+    <p class="menu__sub">Pont al hardware real: conjunt 4.1, massa i BOM</p>
+    <a class="menu__big" href="#simulacio">Càlcul FEM</a>
+    <p class="menu__sub">Braç de fibra de carboni a Ansys i verificació analítica</p>
+    <a class="menu__big" href="#limits">Límits</a>
+    <p class="menu__sub">Set fronteres reals mesurades i què caldria en un dron real</p>
+  </nav>
+  <dl class="menu__keys">
+    <dt>PageDown, →</dt><dd>Següent</dd>
+    <dt>PageUp, ←</dt><dd>Anterior</dd>
+    <dt>F</dt><dd>Pantalla completa</dd>
+    <dt>B</dt><dd>Pantalla negra</dd>
+    <dt>P</dt><dd>Mode calma: atura les animacions</dd>
+    <dt>T</dt><dd>Cronòmetre</dd>
+    <dt>G</dt><dd>Repeteix l'atac al GPS</dd>
+    <dt>Idioma</dt><dd><a href="../index.html" lang="en">English (principal)</a> · <b>Català</b></dd>
+    <dt>Codi</dt><dd><a href="https://github.com/gofregofre/atlas-autonomous-uav" target="_blank" rel="noopener">GitHub repository ↗</a></dd>
+  </dl>
+</div>
+
+<div class="ruler" id="ruler" aria-hidden="true"><i class="ruler__cur"></i></div>
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+<div class="blackout" id="blackout" hidden></div>
+<div class="timer" id="timer" hidden></div>
+
+<main>
+
+<!-- ============================================================ 0 · HERO (LIL → BIG) -->
+<section id="inici" class="scene hero" data-scene="hero" data-chapter="inici" data-tone="dark" data-len="3" data-stops="0 0.3 1">
+  <div class="stage">
+    <video class="hero__video" id="heroVideo" muted loop playsinline autoplay preload="auto" poster="../assets/poster/hero.webp">
+      <source src="../assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__mask" id="heroMask">
+      <h1 class="hero__word" id="heroWord" aria-label="Big Hopper"><span class="hero__w1" id="heroW1">LIL</span> <span class="hero__w2">H<span class="hero__o" id="heroO">O</span>PPER</span></h1>
+    </div>
+    <div class="hero__cap ph" data-from="0.64" data-to="2">
+      <p><b>LIL</b>: el meu script de <span data-k="gnc.prototip_linies">516</span> línies en Python. <b>BIG</b>: una pila de <span data-k="gnc.processos">20–21</span> processos ROS 2, PX4 i Gazebo — validada en SITL.</p>
+      <p class="muted">Projecte ATLAS · defensa individual · <span data-k="gnc.tests">610</span> tests GNC</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 1 · ACTE I: EL MEU PROGRAMA -->
+<section id="gnc" class="scene" data-scene="gnc0" data-chapter="gnc" data-tone="dark" data-len="3.5" data-stops="0 0.33 0.5 1">
+  <div class="stage grid">
+    <div class="col-t">
+      <div class="dna" role="group" aria-label="Peces del meu script i el seu estat en aquesta escena">
+        <span class="dna__lbl">Del meu script</span>
+        <ul>
+          <li class="dna--evo">EKF</li>
+          <li class="dna--evo">Mapa</li>
+          <li class="dna--evo">A*</li>
+        </ul>
+        <span class="dna__key"><i class="dna--evo"></i>evoluciona aquí <i class="dna--act"></i>actiu en vol <i></i>no usat</span>
+      </div>
+      <h2>Del meu script al dron</h2>
+      <div class="phases">
+        <div class="ph" data-from="0" data-to="0.33">
+          <p class="lead">Tota l'arquitectura GNC neix d'adaptar el meu programa original: <span data-k="gnc.prototip_linies">516</span> línies en Python per a un robotet 2D en <span data-k="gnc.prot_graella_m">10</span> × <span data-k="gnc.prot_graella_m">10</span> m.</p>
+          <p class="muted">Tres peces en un sol bucle síncron: EKF 2D, graella d'ocupació i A*.</p>
+        </div>
+        <div class="ph" data-from="0.33" data-to="0.5">
+          <p class="lead">Abans de volar vaig auditar-lo i corregir <span data-k="gnc.prot_errors">3</span> bugs estructurals:</p>
+          <ul class="dash">
+            <li>A* entrava en bucle infinit quan no existia ruta.</li>
+            <li>El desconegut (p = <span data-k="gnc.prot_p">0,5</span>) es tractava com a mur.</li>
+            <li>Els Jacobians de l'EKF usaven l'orientació real, no l'estimada.</li>
+          </ul>
+        </div>
+        <div class="ph" data-from="0.5" data-to="0.82">
+          <p class="lead">Què va caldre reescriure per fer-lo volar en temps real:</p>
+          <ul class="dash">
+            <li>Dinàmica <span data-k="gnc.f1_dof">6</span>-DoF a <span data-k="gnc.f1_hz">10–20</span> Hz dins PX4 i <span data-k="gnc.processos">20–21</span> processos ROS 2.</li>
+            <li>Percepció 3D anivellada, lectura optimitzada en temps real i <span data-k="gnc.tests">610</span> tests unitaris.</li>
+          </ul>
+        </div>
+        <div class="ph" data-from="0.82" data-to="2">
+          <p class="lead">El mateix ADN algorísmic, ara separat en capes estrictes perquè el cervell mai no vegi la realitat.</p>
+          <p class="muted">Cortina: a l'esquerra ROS 2 + RViz2 (vídeo a ×<span data-k="gnc.g4_replay">3</span>), a la dreta el meu prototip corregit en Python.</p>
+        </div>
+      </div>
+    </div>
+    <figure class="col-c fig fig--dark wipe" id="wipe">
+      <div class="wipe__a" id="wipeA">
+        <img src="../assets/img/f4_astar.webp" alt="" data-g5="1">
+        <video class="wipe__v" muted loop playsinline preload="none" data-gv="g5"></video>
+        <p class="wipe__label wipe__label--r">Prototip meu en Python (matplotlib)</p>
+      </div>
+      <div class="wipe__b" data-reveal="0.33 0.67">
+        <img src="../assets/img/f4_astar.webp" alt="RViz2: vol autònom de la Fita 4 amb el mapa 2D i el pla A*">
+        <video class="wipe__v" muted loop playsinline preload="none" data-gv="g4" aria-label="RViz2: vol autònom de la Fita 4 vist des de dalt"></video>
+        <p class="wipe__label">ROS 2 + RViz2, Fita 4 (×<span data-k="gnc.g4_replay">3</span>)</p>
+      </div>
+    </figure>
+    <ol class="layers ph" data-from="0.82" data-to="2">
+      <li><b>Realitat</b><span>Gazebo, PX4 SITL i els sensors simulats.</span></li>
+      <li><b>Cervell</b><span>Estimació, mapa i planificació. Mai no llegeix el <i>ground truth</i>.</span></li>
+      <li><b>Jutge</b><span>Mesura error real, distància a obstacles i coherència estadística.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ 2 · ACTE I: FITES 2 → 4 -->
+<section id="gnc-fita4" class="scene" data-scene="gnc4" data-chapter="gnc" data-tone="dark" data-len="4" data-stops="0 0.42 0.55 1">
+  <div class="stage grid">
+    <div class="col-t">
+      <div class="dna" role="group" aria-label="Peces del meu script i el seu estat en aquesta escena">
+        <span class="dna__lbl">Del meu script</span>
+        <ul>
+          <li data-cls="dna--evo 0 0.3; dna--act 0.3 2">EKF</li>
+          <li data-cls="dna--evo 0.3 0.55; dna--act 0.55 2">Mapa</li>
+          <li data-cls="dna--evo 0.55 2">A*</li>
+        </ul>
+        <span class="dna__key"><i class="dna--evo"></i>evoluciona aquí <i class="dna--act"></i>actiu en vol <i></i>no usat</span>
+      </div>
+      <h2 class="h3">Fites 2 → 4 en 2D</h2>
+      <div class="phases">
+        <div class="ph" data-from="0" data-to="0.3">
+          <p>Fita 2. El meu EKF 2D prediu a <span data-k="gnc.f2_ekf_hz">10</span> Hz i es corregeix amb <span data-k="gnc.f2_balises_n">4</span> balises a <span data-k="gnc.f2_corr_hz">5</span> Hz.</p>
+        </div>
+        <div class="ph" data-from="0.3" data-to="0.55">
+          <p>Fita 3. La càmera de profunditat es projecta a un pla anivellat amb el roll i el pitch de PX4; la graella original acumula els impactes en un mapa probabilístic.</p>
+        </div>
+        <div class="ph" data-from="0.55" data-to="2">
+          <p>Fita 4. Mapa inflat <span data-k="gnc.f4_inflat_m">0,90</span> m, A* original + suavitzat de ruta i marge de visió de <span data-k="gnc.f4_clear_m">2,0</span> m per no entrar al desconegut.</p>
+          <p class="muted">Trajectòria real del registre CSV (vol de repetició amb el mateix codi): <span class="sw sw--gt"></span> real, <span class="sw sw--est"></span> EKF.</p>
+        </div>
+      </div>
+      <p class="limit"><b>LÍMIT:</b> càmera ideal sense soroll (en estèreo real l'error creix quadràticament amb la distància) i localització 2D amb balises conegudes.</p>
+    </div>
+    <figure class="col-c fig fig--dark">
+      <div class="duo" data-show="0 0.3">
+        <div class="duo__p">
+          <img src="../assets/img/f2_gazebo.webp" alt="Gazebo: les balises són cilindres de colors plantats al terreny">
+          <p class="duo__lbl">Gazebo · balises físiques</p>
+        </div>
+        <div class="duo__p">
+          <img src="../assets/img/f2_ekf.webp" alt="RViz2, vista zenital: les quatre balises al voltant de l'origen, on hi ha el dron">
+          <p class="duo__lbl">RViz2 · vista zenital, quadrícula d'un metre</p>
+        </div>
+        <p class="duo__cap">Escenari de <span data-k="gnc.f2_balises_n">4</span> balises a (±<span data-k="gnc.f2_balises_m">6</span>, ±<span data-k="gnc.f2_balises_m">6</span>) m. Captura inicial a l'origen: la fletxa real i l'estimada estan superposades al centre (encara no hi ha trajectòria).</p>
+      </div>
+      <img class="shot" src="../assets/img/f4_astar.webp" alt="RViz2: mapa 2D, pla A* i traces fins a l'objectiu" data-show="0.3 0.55" data-reveal="0.3 0.4">
+      <div class="trace" data-show="0.55 2">
+        <svg class="trace__svg" id="traceF4" role="img" aria-label="Mapa final del vol, balises, objectiu i trajectòria real i estimada, vista en planta"></svg>
+        <p class="trace__rms">Error RMS acumulat <b id="traceF4Rms"></b></p>
+      </div>
+    </figure>
+    <dl class="telemetry" aria-label="Mètriques mesurades">
+      <div data-on="0 0.3"><dt>Error RMS xy</dt><dd><span data-k="gnc.f2_rms_cm">3,7</span> cm</dd></div>
+      <div data-on="0 0.3"><dt>Error de yaw</dt><dd><span data-k="gnc.f2_yaw_deg">0,43</span>°</dd></div>
+      <div data-on="0 0.3"><dt>Coherència (NEES)</dt><dd><span data-k="gnc.f2_nees">2,87</span> (<span data-k="gnc.f2_ic_pct">95,4</span> % dins IC <span data-k="gnc.f2_ic_nivell">95</span> %)</dd></div>
+      <div data-on="0.3 0.55"><dt>Cel·les ocupades</dt><dd><span data-k="gnc.f3_celles">54</span> sobre les columnes</dd></div>
+      <div data-on="0.3 0.55"><dt>Falsos positius</dt><dd><span data-k="gnc.f4_fp">0</span></dd></div>
+      <div data-on="0.55 2"><dt>Distància mínima a obstacle</dt><dd><span data-k="gnc.g6_f4_dmin_m">0,92</span> m (marge <span data-k="gnc.g6_f4_marge_m">0,53</span> m)</dd></div>
+      <div data-on="0.55 2"><dt>Arribada</dt><dd><span data-k="gnc.g6_f4_arribada_m">0,07</span> m de l'objectiu</dd></div>
+      <div data-on="0.55 2"><dt>Error EKF (vol dibuixat)</dt><dd><span data-k="gnc.g6_f4_rms_cm">2,7</span> cm RMS, NEES <span data-k="gnc.g6_f4_nees">1,96</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ 3 · ACTE II: 5a SENSE GPS -->
+<section id="gnc-sensegps" class="scene" data-scene="gnc5a" data-chapter="gnc" data-tone="dark" data-len="3" data-stops="0.22 0.45 1">
+  <div class="stage grid">
+    <div class="col-t">
+      <div class="dna" role="group" aria-label="Peces del meu script i el seu estat en aquesta escena">
+        <span class="dna__lbl">Del meu script</span>
+        <ul>
+          <li class="dna--evo">EKF</li>
+          <li>Mapa</li>
+          <li>A*</li>
+        </ul>
+        <span class="dna__key"><i class="dna--evo"></i>evoluciona aquí <i class="dna--act"></i>actiu en vol <i></i>no usat</span>
+      </div>
+      <h2 class="h3">5a · Vol sense GPS</h2>
+      <p>De l'EKF 2D amb balises a PX4 EKF2 C++ alimentat per LiDAR 3D (<span data-k="gnc.f5a_lidar_hz">10</span> Hz) + KISS-ICP. Zero GPS en tot el vol.</p>
+      <div class="phases">
+        <div class="ph" data-from="0" data-to="0.45">
+          <ul class="dash">
+            <li><b>Filtre de terra anivellat</b> amb roll/pitch: sense això, el terra enganxa l'ICP.</li>
+            <li><b>Vòxel <span data-k="gnc.f5a_voxel_m">1,0</span> m:</b> elimina l'error en girs (+<span data-k="gnc.f5a_voxel_err_deg">76</span>° → ≤ <span data-k="gnc.f5a_voxel_ok_deg">0,34</span>°).</li>
+            <li><b>Biaix magnètic <span data-k="gnc.f5a_mag_deg">22</span>° corregit:</b> rebuigs d'odometria externa del <span data-k="gnc.f5a_mag_reb_pct">52</span> % al <span data-k="gnc.g6_5a_ev_rebutjades">0</span> %.</li>
+          </ul>
+        </div>
+        <div class="ph" data-from="0.45" data-to="2">
+          <p class="muted">Ruta E sencera dibuixada des del registre del vol oficial: <span class="sw sw--gt"></span> real, <span class="sw sw--est"></span> PX4 EKF2.</p>
+          <p class="muted">Amb els <span data-k="gnc.f5a_obstacles">15</span> obstacles, la geometria vertical permet baixar l'error a centímetres.</p>
+        </div>
+      </div>
+      <p class="limit"><b>LÍMIT:</b> camp obert pla deriva <span data-k="gnc.f5a_deriva_m">3,7–4,8</span> m en <span data-k="gnc.f5a_deriva_dist_m">39</span> m; fusió modular (no acoblada a la IMU) + rumb magnètic <span data-k="gnc.f5a_rumb_rms_deg">0,52</span>° RMS; finestra EKF2 &lt; <span data-k="gnc.f5a_ekf2_finestra_ms">400</span> ms.</p>
+    </div>
+    <figure class="col-c fig fig--dark">
+      <img class="shot" src="../assets/img/f5a_lidar.webp" alt="RViz2: mapa 3D construït en directe sense GPS" data-show="0 0.45" data-reveal="0 0.2">
+      <div class="trace" data-show="0.45 2">
+        <svg class="trace__svg" id="trace5a" role="img" aria-label="Trajectòria real i estimada de la Ruta E, vista en planta"></svg>
+        <p class="trace__rms">Error RMS acumulat <b id="trace5aRms"></b></p>
+      </div>
+    </figure>
+    <dl class="telemetry">
+      <div><dt>Error de posició (vol oficial)</dt><dd><span data-k="gnc.g6_5a_rms_cm">8,3</span> cm RMS (màx. <span data-k="gnc.g6_5a_max_cm">23,5</span> cm)</dd></div>
+      <div><dt>Recorregut real</dt><dd><span data-k="gnc.g6_5a_dist_m">48,7</span> m (planificat: <span data-k="gnc.f5a_dist_m">43,4</span> m)</dd></div>
+      <div><dt>Mesures externes rebutjades</dt><dd><span data-k="gnc.g6_5a_ev_rebutjades">0</span> de <span data-k="gnc.g6_5a_ev_total">1 556</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ 4 · ACTE II: 5c NAVEGACIÓ 3D -->
+<section id="gnc-3d" class="scene" data-scene="gnc3d" data-chapter="gnc" data-tone="dark" data-len="3" data-stops="0 0.45 1">
+  <div class="stage grid">
+    <div class="col-t">
+      <div class="dna" role="group" aria-label="Peces del meu script i el seu estat en aquesta escena">
+        <span class="dna__lbl">Del meu script</span>
+        <ul>
+          <li class="dna--act">EKF</li>
+          <li class="dna--evo">Mapa</li>
+          <li class="dna--evo">A*</li>
+        </ul>
+        <span class="dna__key"><i class="dna--evo"></i>evoluciona aquí <i class="dna--act"></i>actiu en vol <i></i>no usat</span>
+      </div>
+      <h2 class="h3">5c · Navegació 3D</h2>
+      <div class="phases">
+        <div class="ph" data-from="0" data-to="0.45">
+          <p>La graella 2D passa a <span data-k="gnc.f5c_voxels_n">663.552</span> vòxels (<span data-k="gnc.f5c_voxel_m">0,25</span> m), A* 3D suavitzat i làser 1D (efecte terra fins a <span data-k="gnc.f5c_gnd_eff_m">4</span> m).</p>
+          <p class="muted">Mateix codi: el vol oficial sobrevola el mur de <span data-k="gnc.f5c_mur_m">2,20</span> m (<span data-k="gnc.f5c_hmax_m">3,24</span> m d'alçada) i un segon vol passa sota la llosa de <span data-k="gnc.f5c_c3_llosa_m">3,40</span> m a <span data-k="gnc.f5c_c3_hmax_m">1,77</span> m (<span data-k="gnc.f5c_c3_rms_cm">9,8</span> cm RMS).</p>
+          <p class="muted">Vídeo Gazebo (repetició): aterra a l'objectiu (<span data-k="gnc.g1_hmax_m">3,17</span> m d'alçada).</p>
+        </div>
+        <div class="ph" data-from="0.45" data-to="2">
+          <p>Vòxels construint-se en temps real (RViz2, ×<span data-k="gnc.g2_replay">3</span>): <span class="sw sw--gt"></span> real, <span class="sw sw--est"></span> estimada, <span class="sw sw--plan"></span> pla A*.</p>
+          <p class="muted"><b>Avís honest (vídeo RViz2, error documentat):</b> arriba a <span data-k="gnc.f5c_c2_efectiu_rang">0,19–0,20</span> m de l'objectiu efectiu però aterra per encallament (no es dona per vàlid), igual que una segona repetició.</p>
+        </div>
+      </div>
+      <p class="limit"><b>LÍMIT (error documentat):</b> un sol vol oficial per ruta; objectiu efectiu <span data-k="gnc.f5c_c2_efectiu_m">0,19</span> m vs demanat <span data-k="gnc.f5c_c2_demanat_m">0,92</span> m; <span data-k="gnc.f5c_encallats_frac">2/3</span> repeticions encallen (l'objectiu salta <span data-k="gnc.f5c_c2_celles_salt">8</span> cel·les en <span data-k="gnc.f5c_c2_salt_s">85</span> s).</p>
+    </div>
+    <figure class="col-c fig fig--dark">
+      <img class="shot" src="../assets/img/f5c_hesco.webp" alt="RViz2: vol 3D sense GPS sobre el mur hesco" data-show="0 2">
+      <video class="clip" muted loop playsinline preload="none" data-clip="g1" data-show="0 0.45" aria-label="Gazebo: el dron passa per sobre del mur hesco"></video>
+      <video class="clip" muted loop playsinline preload="none" data-clip="g2" data-show="0.45 2" aria-label="RViz2: mapa de vòxels construint-se durant el vol"></video>
+    </figure>
+    <dl class="telemetry">
+      <div data-on="0 0.45"><dt>Vídeo Gazebo · RMS xy</dt><dd><span data-k="gnc.g1_rms_cm">8,9</span> cm (vol oficial: <span data-k="gnc.f5c_rms_cm">7,2</span> cm)</dd></div>
+      <div data-on="0 0.45"><dt>Mínim real a superfície</dt><dd><span data-k="gnc.g1_dmin_m">0,90</span> m (vol sota la llosa: <span data-k="gnc.f5c_c3_dmin_m">1,21</span> m)</dd></div>
+      <div data-on="0 0.45"><dt>Mesures externes rebutjades</dt><dd><span data-k="gnc.g1_ev_rebutjades">0</span> de <span data-k="gnc.g1_ev_total">990</span> (vol oficial: <span data-k="gnc.f5c_ev_rebutjades">0</span>/<span data-k="gnc.f5c_ev_total">1.026</span>)</dd></div>
+      <div data-on="0.45 2"><dt>Vídeo RViz2 (repetició encallada)</dt><dd><span data-k="gnc.g2_rms_cm">10,1</span> cm RMS · alçada <span data-k="gnc.g2_hmax_m">3,21</span> m</dd></div>
+      <div data-on="0.45 2"><dt>Mínim real (dues repeticions encallades)</dt><dd><span data-k="gnc.g2_dmin_m">0,84</span> m / <span data-k="gnc.c2n_dmin_m">0,79</span> m</dd></div>
+      <div data-on="0.45 2"><dt>Mesures externes rebutjades (RViz2)</dt><dd><span data-k="gnc.g2_ev_rebutjades">0</span> de <span data-k="gnc.g2_ev_total">1 062</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ 5 · ACTE II: 5d FUM + RADAR (NOVA) -->
+<section id="gnc-fum" class="scene" data-scene="gnc5d" data-chapter="gnc" data-tone="dark" data-len="3" data-stops="0 0.5 1">
+  <div class="stage grid">
+    <div class="col-t">
+      <div class="dna" role="group" aria-label="Peces del meu script i el seu estat en aquesta escena">
+        <span class="dna__lbl">Del meu script</span>
+        <ul>
+          <li class="dna--act">EKF</li>
+          <li class="dna--evo">Mapa</li>
+          <li class="dna--act">A*</li>
+        </ul>
+        <span class="dna__key"><i class="dna--evo"></i>evoluciona aquí <i class="dna--act"></i>actiu en vol <i></i>no usat</span>
+      </div>
+      <h2 class="h3">5d · Fum i radar <span data-k="gnc.f5d_radar_ghz">77</span> GHz</h2>
+      <div class="phases">
+        <div class="ph" data-from="0" data-to="0.5">
+          <p>Dilema físic: filtrar fum sense radar esborra el mur real (<span data-k="gnc.f5d_hesco_net">131</span> → <span data-k="gnc.f5d_hesco_filtrat">31</span> vòxels); el radar cru crea <span data-k="gnc.f5d_radar_falsos_cru">385</span> ecos falsos de terra.</p>
+          <p class="muted">Solució: fusió asimètrica en dues capes amb radar de <span data-k="gnc.f5d_radar_ghz">77</span> GHz i veto del LiDAR net.</p>
+        </div>
+        <div class="ph" data-from="0.5" data-to="2">
+          <p>Mateix vol en fum (t = <span data-k="gnc.g3_t_s">72</span> s) i mateixa càmera: <b>a l'esquerra la fusió (LiDAR + radar), a la dreta només LiDAR</b>.</p>
+          <p class="muted">Vol oficial en fum (pel sud del mur): <span data-k="gnc.f5d_d1_rms_cm">8,5</span> cm RMS, mínim <span data-k="gnc.f5d_d1_dmin_m">0,86</span> m, retrodispersió fins al <span data-k="gnc.f5d_d1_retro_pct">6,9</span> %.</p>
+        </div>
+      </div>
+      <p class="limit"><b>LÍMIT (error documentat):</b> a t = <span data-k="gnc.g3_t62_s">62</span> s la fusió buida el fum abans de confirmar el mur i el pla baixa a <span data-k="gnc.g3_t62_pla_b_m">0,25</span> m (&lt; hèlix <span data-k="gnc.f4_helix_m">0,386</span> m); replanifica sol (<span data-k="gnc.f5d_trans_t68_m">0,33</span> → <span data-k="gnc.g3_pla_b_m">1,05</span> → <span data-k="gnc.f5d_trans_t76_m">1,12</span> m; mínim real <span data-k="gnc.d1m_dmin_m">1,08</span> m). Fum estàtic i radar geomètric <span data-k="gnc.f5d_radar_feix_az">5</span>°×<span data-k="gnc.f5d_radar_feix_el">10</span>° (terra &gt; <span data-k="gnc.f5d_radar_terra_m">8</span> m, tanca pas de <span data-k="gnc.f5d_radar_pas_m">2,6</span> m); prova offline: <span data-k="gnc.f5d_d2_kiss_m">7,14</span> m amb KISS-ICP vs <span data-k="gnc.f5d_d2_doppler_m">0,106–0,120</span> m amb Doppler.</p>
+    </div>
+    <figure class="col-c fig fig--dark">
+      <div class="ab" data-show="0 2">
+        <div class="ab__a">
+          <img class="shot" id="fumA" src="../assets/img/fum_a.webp" alt="RViz2 amb fum: només LiDAR, mur fantasma a la cortina">
+          <p class="wipe__label wipe__label--r">Només LiDAR (dreta)</p>
+        </div>
+        <div class="ab__b" data-reveal="0.15 0.85">
+          <img class="shot" id="fumB" src="../assets/img/fum_b.webp" alt="RViz2 amb fum: fusió LiDAR i radar, la cortina es torna transparent">
+          <p class="wipe__label">LiDAR + radar (esquerra)</p>
+        </div>
+      </div>
+    </figure>
+    <dl class="telemetry">
+      <div><dt>Fantasmes dins el fum (t = <span data-k="gnc.g3_t_s">72</span> s)</dt><dd><span data-k="gnc.g3_fant_a">1 050</span> → <span data-k="gnc.g3_fant_b">243</span> (−<span data-k="gnc.g3_reduccio_pct">77</span> %)</dd></div>
+      <div><dt>Transitori del pla (fusió)</dt><dd><span data-k="gnc.g3_t62_pla_b_m">0,25</span> → <span data-k="gnc.g3_pla_b_m">1,05</span> → <span data-k="gnc.f5d_trans_t76_m">1,12</span> m</dd></div>
+      <div><dt>Vol en fum: mínim real</dt><dd><span data-k="gnc.d1m_dmin_m">1,08</span> m (vol oficial: <span data-k="gnc.f5d_d1_dmin_m">0,86</span> m)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ 6 · ACTE II: 5b FDIR (CLÍMAX) -->
+<section id="gnc-fdir" class="scene" data-scene="fdir" data-chapter="gnc" data-tone="dark" data-len="3" data-stops="0 0.35 1">
+  <div class="stage grid">
+    <div class="col-t">
+      <div class="dna" role="group" aria-label="Peces del meu script i el seu estat en aquesta escena">
+        <span class="dna__lbl">Del meu script</span>
+        <ul>
+          <li class="dna--evo">EKF</li>
+          <li>Mapa</li>
+          <li>A*</li>
+        </ul>
+        <span class="dna__key"><i class="dna--evo"></i>evoluciona aquí <i class="dna--act"></i>actiu en vol <i></i>no usat</span>
+      </div>
+      <h2 class="h3">5b · I si el GPS menteix?</h2>
+      <p>Sobre l'EKF2 hi afegim un detector d'inconsistència entre sensors (NIS): sota ~<span data-k="gnc.f5b_porta_m">4,5</span> m, l'EKF2 sol s'empassa <span data-k="gnc.f5b_sub_empassa">9/9</span> mostres d'un salt de <span data-k="gnc.f5b_sub_m">+3,5</span> m o d'una deriva lenta.</p>
+      <p class="muted">L'FDIR aplica l'ordre nativa de PX4 per tallar el GPS (<span data-k="gnc.f5b_ordre">43006</span>) i espera +<span data-k="gnc.f5b_gate_ms">30</span> ms abans d'obrir la porta LiDAR. Temps ×<span data-k="ui.alentiment">5</span> més lents · tecla G per repetir.</p>
+      <p class="limit"><b>LÍMIT:</b> Gazebo simula només la posició GPS (sense RF ni multicamí); un sol vol de control sa (<span data-k="gnc.f5b_falses">0</span> falses alarmes no certifica taxa en hores reals).</p>
+    </div>
+    <div class="col-c fdir" id="fdir">
+      <p class="fdir__case">Spoofing: salt de <span data-k="gnc.f5b_salt_m">+10</span> m</p>
+      <ol class="fdir__states" id="fdirStates">
+        <li data-st="NOMINAL">NOMINAL</li>
+        <li data-st="SOSPITA">SOSPITA</li>
+        <li data-st="ALARMA_GPS">ALARMA_GPS</li>
+        <li data-st="ISOLAT">ISOLAT</li>
+        <li data-st="RECUPERAT">RECUPERAT_SENSE_GPS</li>
+      </ol>
+      <div class="fdir__track" id="fdirTrack">
+        <i class="fdir__cursor" id="fdirCursor"></i>
+        <span class="fdir__mark" data-ms-k="gnc.f5b_salt_alarma_ms">alarma +<span data-k="gnc.f5b_salt_alarma_ms">307</span> ms</span>
+        <span class="fdir__mark fdir__mark--low" data-ms-k="gnc.f5b_salt_lidar_ms">EKF2 en LiDAR +<span data-k="gnc.f5b_salt_lidar_ms">638</span> ms</span>
+      </div>
+      <div class="fdir__chartwrap ph" data-from="0.3" data-to="2">
+        <svg class="fdir__chart" id="fdirChart" role="img" aria-label="Error horitzontal real dels quatre atacs al GPS al voltant de la commutació al LiDAR"></svg>
+      </div>
+      <table class="cmp cmp--dark ph" data-from="0.65" data-to="2">
+        <caption><span data-k="gnc.f5b_atacs">4</span> atacs en vol complet: <span data-k="gnc.f5b_falses">0</span> falses alarmes al control i cap failsafe (límit vigilant <span data-k="gnc.f5a_vig_limit_m">1,0</span> m)</caption>
+        <thead><tr><th>Atac</th><th>Alarma</th><th>EKF2 en LiDAR</th><th>Error màx.</th></tr></thead>
+        <tbody>
+          <tr><td>Jamming</td><td>+<span data-k="gnc.f5b_jam_alarma_ms">256</span> ms</td><td>+<span data-k="gnc.f5b_jam_lidar_ms">565</span> ms</td><td><span data-k="gnc.g6_5b_jam_err_m">0,227</span> m</td></tr>
+          <tr><td>Salt <span data-k="gnc.f5b_salt_m">+10</span> m</td><td>+<span data-k="gnc.f5b_salt_alarma_ms">307</span> ms</td><td>+<span data-k="gnc.f5b_salt_lidar_ms">638</span> ms</td><td><span data-k="gnc.g6_5b_salt_err_m">0,363</span> m</td></tr>
+          <tr><td>Sub-porta <span data-k="gnc.f5b_sub_m">+3,5</span> m</td><td>+<span data-k="gnc.f5b_sub_alarma_ms">327</span> ms</td><td>+<span data-k="gnc.f5b_sub_lidar_ms">674</span> ms</td><td><span data-k="gnc.g6_5b_sub_err_m">0,377</span> m</td></tr>
+          <tr><td>Deriva <span data-k="gnc.f5b_rana_vel">0,40</span> m/s</td><td>+<span data-k="gnc.f5b_rana_alarma_ms">1.465</span> ms</td><td>+<span data-k="gnc.f5b_rana_lidar_ms">1.796</span> ms</td><td><span data-k="gnc.g6_5b_rana_err_m">0,729</span> m</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 7a · PONT AL HARDWARE: MECÀNICA 4.1 -->
+<section id="mecanica" class="scene" data-scene="mec" data-chapter="mecanica" data-tone="paper" data-len="2.2" data-stops="0 0.72">
+  <div class="stage grid">
+    <div class="col-t">
+      <h2>Pont al hardware</h2>
+      <p class="lead">Tasca 4.1. Tres peces de PETG porten la Pixhawk 4 i el LiDAR LD19 sense foradar la fibra de carboni.</p>
+      <ul class="decisions">
+        <li>Pinça <span data-k="mec.cargol">M3×10</span> entre els braços i espiga de <span data-k="mec.t_frame_mm">3,3</span> mm; el mast eleva el pla <span data-k="mec.pla_escaneig_mm">54</span> mm.</li>
+        <li class="ph" data-from="0.5" data-to="2"><b>Diferència honesta SITL vs taller:</b> la simulació vola un x500 (~<span data-k="gnc.x500_massa_kg">2</span> kg) + LiDAR 3D <span data-k="gnc.f5a_lidar_grid">16×360</span>; el dron físic és de <span data-k="mec.massa_total_g" data-hip="1">346</span> g + LD19 2D.</li>
+      </ul>
+    </div>
+    <figure class="col-c fig fig--paper">
+      <canvas class="seq" data-seq="mec" data-map="0:0 1:0"></canvas>
+      <img class="seq__fallback" src="../assets/seq/mec_ph/0000.webp" alt="Conjunt d'autonomia: coberta, placa inferior i mast del LiDAR">
+      <ul class="parts">
+        <li><span>Mast del LiDAR</span><span><span data-k="mec.mast_g" data-hip="1">16,9</span> g</span></li>
+        <li><span>Coberta (Pixhawk)</span><span><span data-k="mec.deck_g" data-hip="1">22,0</span> g</span></li>
+        <li><span>Placa inferior</span><span><span data-k="mec.underplate_g" data-hip="1">13,4</span> g</span></li>
+      </ul>
+    </figure>
+    <div class="bom ph" data-from="0.5" data-to="2">
+      <div class="bom__bar" aria-hidden="true"><i data-bar="mec.pct_conjunt"></i></div>
+      <dl class="bom__facts">
+        <div><dt>Massa física</dt><dd><span data-k="mec.massa_total_g" data-hip="1">346</span> g</dd></div>
+        <div><dt>Conjunt 4.1</dt><dd><span data-k="mec.pct_conjunt" data-hip="1">15</span> %</dd></div>
+        <div><dt>Empenta / pes</dt><dd><span data-k="mec.tw" data-hip="1">2,10</span></dd></div>
+        <div><dt>Vol estacionari</dt><dd><span data-k="mec.autonomia_min" data-hip="1">3,6</span> min</dd></div>
+        <div><dt>Cost de compra</dt><dd><span data-k="mec.cost_eur">186,83</span> € + <span data-k="mec.cost_pendents">2</span> pend.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 7b · PONT AL HARDWARE: CÀLCUL FEM 4.2 -->
+<section id="simulacio" class="scene" data-scene="ansys" data-chapter="simulacio" data-tone="paper" data-len="2.2" data-stops="0 0.85">
+  <div class="stage grid">
+    <div class="col-t">
+      <h2>Càlcul FEM</h2>
+      <p class="lead">Tasca 4.2. Braç CF (<span data-k="ansys.l_mm">125</span> mm, <span data-k="ansys.b_mm">15</span> × <span data-k="ansys.h_mm">5</span> mm) sota empenta de disseny <span data-k="ansys.f_disseny_n" data-hip="1">3,567</span> N.</p>
+      <div class="phases">
+        <div class="ph" data-from="0" data-to="0.65">
+          <p>Convergència h = <span data-k="ansys.h25">2,5</span> → <span data-k="ansys.h15">1,5</span> → <span data-k="ansys.h10">1,0</span> mm (<span data-k="ansys.nodes_h25">4 819</span> → <span data-k="ansys.nodes_h10">58 773</span> nodes): deformació estable a <span data-k="ansys.def_fem_mm">0,3494</span> mm vs <span data-k="ansys.def_an_mm">0,3487</span> mm analític (<span data-k="ansys.def_err_pct">+0,2</span> %).</p>
+          <p class="muted">Deformació dibuixada a escala ×<span data-k="ansys.escala_def">100</span>.</p>
+        </div>
+        <div class="ph" data-from="0.65" data-to="2">
+          <p>Tensió màxima <span data-k="ansys.sigma_max_an_mpa" data-hip="1">6,79</span> MPa (FS ≈ <span data-k="ansys.fs_an" data-hip="1">91</span>). El braç va sobrat per empenta; el cas crític real és l'impacte.</p>
+        </div>
+      </div>
+    </div>
+    <figure class="col-c fig fig--render">
+      <canvas class="seq" data-seq="ansys" data-map="0:0 0.36:0 0.44:1 0.76:1 0.84:2 1:2"></canvas>
+      <img class="seq__fallback" src="../assets/seq/ansys_ph/deformacio.webp" alt="Braç de CF a Ansys: deformació total">
+      <p class="seq__cap" hidden><span data-on="0 0.4">Malla h = <span data-k="ansys.h25">2,5</span> mm</span><span data-on="0.4 2">Malla h = <span data-k="ansys.h10">1,0</span> mm · deformació ×<span data-k="ansys.escala_def">100</span></span></p>
+      <ol class="hstrip" aria-label="Refinament de malla">
+        <li data-on="0 0.35"><b>h <span data-k="ansys.h25">2,5</span></b><span data-k="ansys.nodes_h25">4 819</span></li>
+        <li data-on="0.35 0.65"><b>h <span data-k="ansys.h15">1,5</span></b><span data-k="ansys.nodes_h15">21 435</span></li>
+        <li data-on="0.65 2"><b>h <span data-k="ansys.h10">1,0</span></b><span data-k="ansys.nodes_h10">58 773</span></li>
+      </ol>
+    </figure>
+    <div class="ansys-foot ph" data-from="0.65" data-to="2">
+      <table class="cmp">
+        <caption>Tensió σ<sub>y</sub> cara inferior, FEM (h = <span data-k="ansys.h10">1,0</span> mm) vs analític</caption>
+        <thead><tr><th>Distància</th><th>FEM</th><th>Analític</th><th>Error</th></tr></thead>
+        <tbody>
+          <tr><td><span data-k="ansys.sy10_x_mm">10</span> mm</td><td><span data-k="ansys.sy10_fem_mpa">6,525</span> MPa</td><td><span data-k="ansys.sy10_an_mpa">6,564</span> MPa</td><td><span data-k="ansys.sy10_err_pct">−0,6</span> %</td></tr>
+          <tr><td><span data-k="ansys.sy20_x_mm">20</span> mm</td><td><span data-k="ansys.sy20_fem_mpa">5,990</span> MPa</td><td><span data-k="ansys.sy20_an_mpa">5,993</span> MPa</td><td><span data-k="ansys.sy20_err_pct">−0,1</span> %</td></tr>
+          <tr><td><span data-k="ansys.sy40_x_mm">40</span> mm</td><td><span data-k="ansys.sy40_fem_mpa">4,851</span> MPa</td><td><span data-k="ansys.sy40_an_mpa">4,852</span> MPa</td><td><span data-k="ansys.sy40_err_pct">+0,0</span> %</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Braç real</b> (<span data-k="real.b_mm">10,25</span> × <span data-k="real.h_mm">3,3</span> mm, ANALÍTIC sense FEM): σ = <span data-k="real.sigma_mpa" data-hip="1">17,95</span> MPa, δ = <span data-k="real.delta_mm" data-hip="1">0,576</span> mm, FS ≈ <span data-k="real.fs" data-hip="1">34</span>. Von Mises no és vàlid per a fibra composta (Tsai-Wu pendent).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 8 · LÍMITS REALS (NOVA) -->
+<section id="limits" class="scene" data-scene="limits" data-chapter="limits" data-tone="dark" data-len="2" data-stops="0 0.7">
+  <div class="stage limits-stage">
+    <div class="limits__head">
+      <h2>Límits reals</h2>
+      <p class="muted">Set fronteres mesurades al projecte (<span data-k="gnc.diari_entrades">63</span> entrades al diari d'errors) i què exigiria portar-ho a un dron real.</p>
+    </div>
+    <table class="cmp cmp--dark limits__tbl">
+      <thead>
+        <tr><th>Frontera</th><th>Mesurat en SITL / taller</th><th>En un dron real caldria…</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sim-to-Real / Hardware</td>
+          <td>SITL: x500 (~<span data-k="gnc.x500_massa_kg">2</span> kg) + LiDAR 3D <span data-k="gnc.f5a_lidar_grid">16×360</span> · Físic: <span data-k="mec.massa_total_g" data-hip="1">346</span> g + LD19 2D.</td>
+          <td>Odometria LiDAR 2D compensada en inclinació o plataforma més gran per a 3D.</td>
+        </tr>
+        <tr>
+          <td>Fusió modular (5a)</td>
+          <td>Camp obert deriva <span data-k="gnc.f5a_deriva_m">3,7–4,8</span> m en <span data-k="gnc.f5a_deriva_dist_m">39</span> m; rumb <span data-k="gnc.f5a_rumb_rms_deg">0,52</span>° RMS (~<span data-k="gnc.f5a_rumb_cm">9</span> cm/<span data-k="gnc.f5a_rumb_ref_m">10</span> m).</td>
+          <td>Fusió forta LiDAR + IMU, <i>loop closure</i> i flux òptic / càmera.</td>
+        </tr>
+        <tr>
+          <td>Planificador 3D</td>
+          <td><span data-k="gnc.f5c_encallats_frac">2/3</span> repeticions del vol oficial encallen després d'arribar a <span data-k="gnc.f5c_c2_efectiu_rang">0,19–0,20</span> m (salta <span data-k="gnc.f5c_c2_celles_salt">8</span> cel·les).</td>
+          <td>Histèresi d'objectiu i prioritzar l'aterratge en arribar abans de replanificar.</td>
+        </tr>
+        <tr class="ph-row" data-on="0.5 2">
+          <td>Fum + radar</td>
+          <td>Fum estàtic i radar <span data-k="gnc.f5d_radar_feix_az">5</span>°×<span data-k="gnc.f5d_radar_feix_el">10</span>° (tanca pas <span data-k="gnc.f5d_radar_pas_m">2,6</span> m); transitori <span data-k="gnc.g3_t62_pla_b_m">0,25</span> m a t = <span data-k="gnc.g3_t62_s">62</span> s.</td>
+          <td>Tractar el buidat radar sense LiDAR com a desconegut + radar 4D real.</td>
+        </tr>
+        <tr class="ph-row" data-on="0.5 2">
+          <td>Fum 360° (prova offline)</td>
+          <td>KISS-ICP deriva <span data-k="gnc.f5d_d2_kiss_m">7,14</span> m en <span data-k="gnc.f5d_d2_dist_m">14,9</span> m; Doppler manté <span data-k="gnc.f5d_d2_doppler_m">0,106–0,120</span> m offline.</td>
+          <td>Connectar directament la velocitat Doppler a l'EKF2.</td>
+        </tr>
+        <tr class="ph-row" data-on="0.5 2">
+          <td>Temps real i estació de terra</td>
+          <td>El bus de missatges bloqueja <span data-k="gnc.f5a_shm_ms">260–430</span> ms (tall EKF2 <span data-k="gnc.f5a_ekf2_finestra_ms">400</span> ms); QGC &gt; <span data-k="gnc.f5a_qgc_s">0,5</span> s força Land.</td>
+          <td>Nodes crítics en C++ temps real i enllaç telemètric redundant.</td>
+        </tr>
+        <tr class="ph-row" data-on="0.5 2">
+          <td>Mostra i estructura</td>
+          <td>Un sol vol oficial per ruta; FEM isotròpic von Mises sobre fibra composta.</td>
+          <td>Campanya estadística multi-vol, criteri Tsai-Wu i assaig d'impacte.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ 9 · TANCAMENT -->
+<section id="final" class="scene final" data-scene="final" data-chapter="final" data-tone="dark" data-len="1.6" data-stops="0">
+  <div class="stage">
+    <img class="final__img" src="../assets/img/fum_b.webp" alt="" id="finalImg">
+    <div class="final__scrim" aria-hidden="true"></div>
+    <div class="final__word" aria-hidden="true">BIG HOPPER</div>
+    <dl class="readings">
+      <div><dt>Vol sense GPS (5a)</dt><dd><span data-k="gnc.g6_5a_rms_cm">8,3</span> cm</dd></div>
+      <div><dt>Commutació FDIR (5b)</dt><dd><span data-k="gnc.f5b_commutacio_s">0,57–1,80</span> s</dd></div>
+      <div><dt>Fantasmes fum (5d)</dt><dd>−<span data-k="gnc.g3_reduccio_pct">77</span> %</dd></div>
+      <div><dt>Tests GNC verificats</dt><dd><span data-k="gnc.tests">610</span></dd></div>
+    </dl>
+    <p class="final__foot">* Valor depenent d'una hipòtesi registrada al LEDGER. GNC validat en SITL; propers passos reals: velocitat Doppler a l'EKF2, correcció de l'error documentat del planificador i migració a hardware.</p>
+  </div>
+</section>
+
+</main>
+
+<script>window.ASSET_BASE = "../";</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/manifest.js"></script>
+<script src="../assets/traces.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/scenes.js"></script>
+<script src="../js/present.js"></script>
+</body>
+</html>

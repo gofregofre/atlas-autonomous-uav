@@ -3,6 +3,12 @@
   "use strict";
   var E = window.ENGINE, D = window.DATA || {}, M = window.MEDIA || {};
   var root = document.documentElement;
+  var LANG = (root.lang || "en").toLowerCase().slice(0, 2);
+  var IS_CA = LANG === "ca";
+  var BASE = window.ASSET_BASE || "";
+  function asset(p) {
+    return (BASE && p && !/^(https?:|\/|\.\.\/)/.test(p)) ? BASE + p : p;
+  }
 
   function num(k) {
     var e = D[k];
@@ -45,7 +51,7 @@
       im = L.imgs[fi] = new Image();
       im.decoding = "async";
       im.onerror = function () { if (!self.broken) { self.broken = true; if (self.onbroken) self.onbroken(); } };
-      im.src = L.frames[fi];
+      im.src = asset(L.frames[fi]);
     }
     return im.complete && im.naturalWidth ? im : null;
   };
@@ -150,7 +156,7 @@
         word = el.querySelector("#heroWord"); w1 = el.querySelector("#heroW1");
         mask = el.querySelector("#heroMask"); oEl = el.querySelector("#heroO"); video = el.querySelector("#heroVideo");
         if (M.hero && M.hero.video && video) {
-          video.setAttribute("poster", M.hero.poster);
+          video.setAttribute("poster", asset(M.hero.poster));
         }
         if (video) video.addEventListener("error", function () { video.removeAttribute("autoplay"); }, true);
         var go = function () { fit(); E.refresh(); };
@@ -186,7 +192,7 @@
         [].slice.call(el.querySelectorAll("video[data-clip]")).forEach(function (v) {
           var c = M.clips && M.clips[v.getAttribute("data-clip")];
           if (c) {
-            v.src = c.video; if (c.poster) v.poster = c.poster;
+            v.src = asset(c.video); if (c.poster) v.poster = asset(c.poster);
             var sib = v.parentNode.querySelector("img.shot");
             if (sib) sib.setAttribute("data-clip-covered", "1");
           }
@@ -208,7 +214,7 @@
     };
   }
   /* ---------------------------------------------------------------- 5a: traça real vs PX4 des del CSV del vol */
-  function catNum(x, nd) { return x.toFixed(nd).replace(".", ","); }
+  function fmtNum(x, nd) { return IS_CA ? x.toFixed(nd).replace(".", ",") : x.toFixed(nd); }
   /* Traça en planta: verd = real, taronja = estimació; RMS acumulat calculat a resolució completa (build_data.trace).
      opts.u = mida de referència dels símbols en metres; T.map (opcional) = mapa d'ocupació final (lliure / ocupat / inflat). */
   function makeTrace(key, svgId, outId, opts) {
@@ -241,7 +247,7 @@
         var o = T.objectiu, s = 0.9 * u;
         mk("path", { d: "M" + (o[0] - s) + " " + (-o[1]) + "h" + 2 * s + "M" + o[0] + " " + (-o[1] - s) + "v" + 2 * s, "class": "map__goal" });
         var t = mk("text", { x: o[0] - 1.3 * u, y: -o[1] + 0.35 * u, "class": "trace__lab", "font-size": 1.1 * u, "text-anchor": "end" });
-        t.textContent = "objectiu";
+        t.textContent = IS_CA ? "objectiu" : "goal";
       }
     }
     return {
@@ -274,7 +280,7 @@
         gt.setAttribute("d", d(T.gt, k));
         est.setAttribute("d", d(T.est, k));
         dot.setAttribute("cx", T.gt[k][0]); dot.setAttribute("cy", -T.gt[k][1]);
-        out.textContent = catNum(T.rms[k] * 100, 1) + " cm";
+        out.textContent = fmtNum(T.rms[k] * 100, 1) + " cm";
       }
     };
   }
@@ -298,7 +304,7 @@
     init: function (el) {
       var f = M.gnc && M.gnc.fum;
       var a = el.querySelector("#fumA"), b = el.querySelector("#fumB");
-      if (f && a && b) { a.src = f.a; b.src = f.b; }
+      if (f && a && b) { a.src = asset(f.a); b.src = asset(f.b); }
       else if (b) b.parentNode.removeAttribute("data-reveal");
     }
   });
@@ -317,7 +323,7 @@
         [].slice.call(el.querySelectorAll("video[data-gv]")).forEach(function (v) {
           var c = g[v.getAttribute("data-gv")];
           if (!c) return;
-          v.poster = c.poster; v.src = c.video;
+          v.poster = asset(c.poster); v.src = asset(c.video);
           var im = v.parentNode.querySelector("img");
           if (im) im.classList.add("is-covered");
           if (v.getAttribute("data-gv") === "g5") va = v; else vb = v;
@@ -325,7 +331,7 @@
         if (va) va.addEventListener("timeupdate", sync);
         if (!va && a) {
           a.style.visibility = "hidden";
-          a.parentNode.querySelector(".wipe__label").textContent = "Prototip en Python (matplotlib): vídeo pendent";
+          a.parentNode.querySelector(".wipe__label").textContent = IS_CA ? "Prototip en Python (matplotlib): vídeo pendent" : "Python prototype (matplotlib): video pending";
         }
       },
       visible: function (el, on) {
@@ -414,16 +420,16 @@
         var y = sy(v);
         mk("line", { x1: ml, y1: y, x2: W - mr, y2: y, "class": v === 1.0 ? "fdir__lim" : "fdir__grid" });
         var tx = mk("text", { x: ml - 8, y: y + 4, "class": "fdir__ax", "text-anchor": "end" });
-        tx.textContent = v.toFixed(1).replace(".", ",") + " m";
+        tx.textContent = fmtNum(v, 1) + " m";
       });
       var limLab = mk("text", { x: W - mr, y: sy(1.0) - 6, "class": "fdir__limlab", "text-anchor": "end" });
-      limLab.textContent = "límit vigilant 1,0 m";
+      limLab.textContent = IS_CA ? "límit vigilant 1,0 m" : "judge limit 1.0 m";
 
       // Línia t = 0 (inici atac) i eix X
       var x0 = sx(0);
       mk("line", { x1: x0, y1: mt, x2: x0, y2: mt + ph, "class": "fdir__t0" });
       var t0Lab = mk("text", { x: x0 + 5, y: mt + 11, "class": "fdir__ax" });
-      t0Lab.textContent = "atac t = 0";
+      t0Lab.textContent = IS_CA ? "atac t = 0" : "attack t = 0";
       [-1, 0, 1, 2, 3, 4].forEach(function (s) {
         var x = sx(s);
         var tx = mk("text", { x: x, y: H - 10, "class": "fdir__ax", "text-anchor": "middle" });
@@ -433,9 +439,9 @@
       // Les 4 corbes reals + marca exacta de commutació EKF2 en LiDAR
       var styles = {
         jamming:  { cls: "fdir__c-jam",  leg: "Jamming" },
-        salt10:   { cls: "fdir__c-salt", leg: "Salt +10 m" },
-        subporta: { cls: "fdir__c-sub",  leg: "Sub-porta +3,5 m" },
-        rana:     { cls: "fdir__c-rana", leg: "Deriva 0,40 m/s" }
+        salt10:   { cls: "fdir__c-salt", leg: IS_CA ? "Salt +10 m" : "Step +10 m" },
+        subporta: { cls: "fdir__c-sub",  leg: IS_CA ? "Sub-porta +3,5 m" : "Sub-gate +3.5 m" },
+        rana:     { cls: "fdir__c-rana", leg: IS_CA ? "Deriva 0,40 m/s" : "Drift 0.40 m/s" }
       };
       var order = ["jamming", "salt10", "subporta", "rana"];
       var legX = ml + 8;
@@ -479,7 +485,7 @@
   E.scenes.final = {
     init: function (el) {
       var img = el.querySelector("#finalImg");
-      if (M.gnc && M.gnc.fum && M.gnc.fum.b && img) img.src = M.gnc.fum.b;
+      if (M.gnc && M.gnc.fum && M.gnc.fum.b && img) img.src = asset(M.gnc.fum.b);
     }
   };
 
